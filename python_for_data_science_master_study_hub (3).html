@@ -1,0 +1,2824 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python for Data Science – Master Study Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            quizlet: {
+              indigo: '#4255FF',
+              indigoHover: '#3040D6',
+              darkBg: '#0A092D',
+              darkCard: '#1E2442',
+              darkInput: '#131830',
+              lightBg: '#F6F7FB',
+              mint: '#23B26D',
+              coral: '#FF725B',
+              amber: '#FFCD1F',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .code-font { font-family: 'JetBrains Mono', monospace; }
+
+    .blank-input {
+      font-family: 'JetBrains Mono', monospace;
+      border-bottom: 2px solid #939BB4;
+      background-color: rgba(66, 85, 255, 0.07);
+      padding: 2px 8px;
+      margin: 2px 3px;
+      border-radius: 6px 6px 2px 2px;
+      outline: none;
+      transition: all 0.18s ease;
+      font-weight: 600;
+      text-align: center;
+      min-width: 54px;
+    }
+    .dark .blank-input {
+      background-color: rgba(255, 255, 255, 0.08);
+      border-bottom-color: #64748B;
+      color: #F8FAFC;
+    }
+    .blank-input:focus {
+      border-bottom-color: #4255FF;
+      background-color: rgba(66, 85, 255, 0.14);
+      box-shadow: 0 2px 0 0 #4255FF;
+    }
+    .dark .blank-input:focus {
+      border-bottom-color: #7B89FF;
+      background-color: rgba(123, 137, 255, 0.18);
+      box-shadow: 0 2px 0 0 #7B89FF;
+    }
+    .blank-correct {
+      border-bottom-color: #23B26D !important;
+      background-color: rgba(35, 178, 109, 0.15) !important;
+      color: #15803D !important;
+      box-shadow: 0 2px 0 0 #23B26D !important;
+    }
+    .dark .blank-correct {
+      background-color: rgba(35, 178, 109, 0.24) !important;
+      color: #4ADE80 !important;
+    }
+    .blank-wrong {
+      border-bottom-color: #FF725B !important;
+      background-color: rgba(255, 114, 91, 0.15) !important;
+      color: #DC2626 !important;
+      box-shadow: 0 2px 0 0 #FF725B !important;
+      animation: shake 0.3s ease-in-out;
+    }
+    .dark .blank-wrong {
+      background-color: rgba(255, 114, 91, 0.24) !important;
+      color: #FCA5A5 !important;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-3px); }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(6px) scale(0.99); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-card { animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1); }
+
+    .char-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.35rem;
+      height: 1.65rem;
+      padding: 0 3px;
+      margin: 1px;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { height: 6px; width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 9999px; }
+  </style>
+</head>
+<body class="bg-quizlet-lightBg text-slate-800 dark:bg-quizlet-darkBg dark:text-slate-100 min-h-screen flex flex-col">
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-[#111036]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-quizlet-indigo flex items-center justify-center text-white font-extrabold text-base shadow-sm shrink-0">
+          Py4DS
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-extrabold text-sm sm:text-base leading-tight tracking-tight">Python for Data Science</h1>
+            <span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-indigo-100 text-quizlet-indigo dark:bg-indigo-950 dark:text-indigo-300">8 TOPICS</span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Master Study Hub • Tự động lưu tiến độ</p>
+        </div>
+      </div>
+
+      <!-- 4 Main Mode Tabs -->
+      <nav class="flex items-center bg-slate-100 dark:bg-slate-800/90 p-1 rounded-xl border border-slate-200/70 dark:border-slate-700/70 overflow-x-auto max-w-full order-3 lg:order-2 w-full lg:w-auto justify-between sm:justify-start">
+        <button id="tab-theory" onclick="switchMode('theory')"
+          class="mode-tab px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-white dark:bg-quizlet-darkCard text-quizlet-indigo dark:text-white shadow-sm">
+          🧠 Nhớ Lý Thuyết
+        </button>
+        <button id="tab-drill" onclick="switchMode('drill')"
+          class="mode-tab px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+          ✍️ Điền Từng Ký Tự
+        </button>
+        <button id="tab-cloze" onclick="switchMode('cloze')"
+          class="mode-tab px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+          📝 Điền Toàn Bảng
+        </button>
+        <button id="tab-exam" onclick="switchMode('exam')"
+          class="mode-tab px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white flex items-center gap-1.5">
+          <span>🎓 Luyện Đề Cương</span>
+          <span id="exam-mastered-pill" class="px-1.5 py-0.2 rounded-full text-[10px] font-extrabold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">0/37</span>
+        </button>
+      </nav>
+
+      <!-- Streak & Theme -->
+      <div class="flex items-center gap-2 shrink-0 order-2 lg:order-3">
+        <div title="Chuỗi trả lời đúng liên tiếp"
+          class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200/80 dark:border-amber-800/60 text-amber-600 dark:text-amber-400 text-xs sm:text-sm font-bold">
+          <span>🔥</span>
+          <span id="streak-count">0</span>
+        </div>
+        <button onclick="toggleTheme()" aria-label="Đổi giao diện Sáng/Tối"
+          class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+          <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Sub-bar: 8 Topics Selector -->
+    <div class="bg-slate-50/95 dark:bg-[#0D0C30]/95 border-t border-slate-200/70 dark:border-slate-800/80">
+      <div id="topic-bar" class="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-1.5 overflow-x-auto">
+        <!-- Injected dynamically -->
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== TAB 1: NHỚ LÝ THUYẾT ==================== -->
+    <section id="view-theory" class="space-y-6">
+      <div class="bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-indigo-900 dark:to-violet-900 rounded-3xl p-5 sm:p-7 text-white shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-xs font-bold tracking-wide">
+            <span>👀</span> HIỂU BẢN CHẤT & MÔ PHỎNG TƯƠNG TÁC
+          </div>
+          <h2 id="theory-hero-title" class="text-xl sm:text-2xl font-extrabold">Topic 2: Strings & Regular Expressions</h2>
+          <p id="theory-hero-sub" class="text-xs sm:text-sm text-indigo-100 max-w-2xl">
+            Bấm trực tiếp vào các nút minh họa tương tác để hiểu rõ cơ chế hoạt động trước khi luyện điền ký tự và giải đề cương.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <button onclick="switchMode('drill')" class="px-4 py-2.5 rounded-xl bg-white text-quizlet-indigo font-bold text-xs sm:text-sm shadow hover:bg-indigo-50 transition-all">
+            ✍️ Điền từng ký tự
+          </button>
+          <button onclick="switchMode('exam')" class="px-4 py-2.5 rounded-xl bg-indigo-950/50 text-white border border-white/25 font-bold text-xs sm:text-sm hover:bg-indigo-950/70 transition-all">
+            🎓 Giải đề cương
+          </button>
+        </div>
+      </div>
+
+      <div id="theory-clusters-container" class="space-y-6">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: ĐIỀN TỪNG KÝ TỰ (SPACED DRILL) ==================== -->
+    <section id="view-drill" class="hidden space-y-5 max-w-4xl mx-auto">
+      <div class="bg-white dark:bg-quizlet-darkCard rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 dark:border-slate-700/70">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-center gap-3 text-xs sm:text-sm font-semibold">
+            <span class="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+              Đã thuộc: <span id="mastered-count">0</span>/<span id="total-cards-count">0</span>
+            </span>
+            <span class="text-slate-300 dark:text-slate-600">|</span>
+            <span class="inline-flex items-center gap-1.5 text-amber-600 dark:text-amber-400">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              Còn lại trong vòng: <span id="remaining-count">0</span>
+            </span>
+          </div>
+          <div class="flex items-center gap-3">
+            <button onclick="shuffleDrillQueue()" class="text-xs font-medium text-slate-500 hover:text-quizlet-indigo dark:text-slate-400 dark:hover:text-indigo-300">
+              🔀 Trộn thẻ
+            </button>
+            <button onclick="resetDrillProgress()" class="text-xs font-medium text-slate-500 hover:text-rose-500 dark:text-slate-400 dark:hover:text-rose-400">
+              ↻ Học lại Topic này
+            </button>
+          </div>
+        </div>
+        <div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="mastery-bar" class="h-full bg-gradient-to-r from-quizlet-indigo to-emerald-500 transition-all duration-500 rounded-full" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div id="drill-card-container" class="animate-card bg-white dark:bg-quizlet-darkCard rounded-3xl p-6 sm:p-9 shadow-md border border-slate-200/80 dark:border-slate-700/70">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span id="drill-category" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-indigo-50 text-quizlet-indigo dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-800/60">
+            Topic
+          </span>
+          <span class="text-xs font-medium text-slate-400">Gõ chính xác từng ký tự & nhấn Enter</span>
+        </div>
+
+        <p id="drill-prompt-vi" class="text-sm sm:text-base font-semibold text-slate-700 dark:text-slate-200 mb-4"></p>
+
+        <div id="drill-sentence" class="text-base sm:text-lg leading-relaxed sm:leading-loose font-medium text-slate-900 dark:text-white bg-slate-50/90 dark:bg-quizlet-darkInput/80 p-5 sm:p-6 rounded-2xl border border-slate-200/70 dark:border-slate-700/70">
+        </div>
+
+        <div id="drill-hint-box" class="hidden mt-4 p-3.5 rounded-xl bg-amber-50/90 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 text-amber-800 dark:text-amber-200 text-sm flex items-start gap-2.5">
+          <span class="text-base">💡</span>
+          <div>
+            <span class="font-bold">Mẹo nhớ:</span>
+            <span id="drill-hint-text"></span>
+          </div>
+        </div>
+
+        <div id="drill-feedback" class="hidden mt-5 p-4 rounded-2xl border text-sm sm:text-base"></div>
+
+        <div class="mt-7 pt-5 border-t border-slate-100 dark:border-slate-700/70 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <button id="btn-hint" type="button" onclick="showHint()"
+              class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+              💡 Mẹo nhớ
+            </button>
+            <button id="btn-dont-know" type="button" onclick="revealAnswer()"
+              class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+              🏳️ Xem đáp án
+            </button>
+          </div>
+          <button id="btn-submit" type="button" onclick="handleDrillAction()"
+            class="px-6 py-3 rounded-xl text-sm sm:text-base font-bold text-white bg-quizlet-indigo hover:bg-quizlet-indigoHover shadow-sm transition-all active:scale-[0.98] ml-auto">
+            Kiểm tra (Enter)
+          </button>
+        </div>
+      </div>
+
+      <div id="drill-complete" class="hidden animate-card bg-white dark:bg-quizlet-darkCard rounded-3xl p-8 sm:p-12 text-center shadow-md border border-slate-200 dark:border-slate-700">
+        <div class="w-20 h-20 mx-auto mb-5 rounded-full bg-emerald-100 dark:bg-emerald-900/50 flex items-center justify-center text-4xl">🏆</div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">Xuất sắc! Bạn đã thuộc 100% thẻ của phần này!</h2>
+        <p class="text-slate-600 dark:text-slate-300 max-w-md mx-auto mb-7">
+          Chuyển sang <strong>📝 Điền Toàn Bảng</strong> để kiểm tra tổng hợp hoặc <strong>🎓 Luyện Đề Cương</strong> để làm bài tự luận & trace code!
+        </p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <button onclick="switchMode('exam')" class="px-6 py-3 rounded-xl font-bold text-white bg-quizlet-indigo hover:bg-quizlet-indigoHover shadow-sm">
+            🎓 Luyện Đề Cương ngay
+          </button>
+          <button onclick="switchMode('cloze')" class="px-6 py-3 rounded-xl font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200">
+            📝 Điền toàn bảng
+          </button>
+          <button onclick="resetDrillProgress()" class="px-6 py-3 rounded-xl font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200">
+            ↻ Luyện lại
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: ĐIỀN TOÀN BẢNG ==================== -->
+    <section id="view-cloze" class="hidden space-y-5 max-w-4xl mx-auto">
+      <div class="bg-white dark:bg-quizlet-darkCard rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 dark:border-slate-700/70 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="font-bold text-base sm:text-lg">Điền khuyết toàn bộ bảng Key Knowledge</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Mọi ô trống đều kèm nhãn gợi ý chức năng ngay bên cạnh để tránh đoán mò.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700">
+            <button onclick="setClozeDifficulty('easy')" id="diff-easy"
+              class="diff-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-white dark:bg-quizlet-darkCard text-quizlet-indigo dark:text-white shadow-sm">
+              Dễ
+            </button>
+            <button onclick="setClozeDifficulty('medium')" id="diff-medium"
+              class="diff-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300">
+              Vừa
+            </button>
+            <button onclick="setClozeDifficulty('hard')" id="diff-hard"
+              class="diff-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300">
+              Khó (Full)
+            </button>
+          </div>
+          <button onclick="renderClozeTest()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">
+            ↻ Xóa & Làm lại
+          </button>
+        </div>
+      </div>
+
+      <div id="cloze-score-banner" class="hidden animate-card rounded-2xl p-4 sm:p-5 border flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div id="cloze-score-emoji" class="text-3xl">🎯</div>
+          <div>
+            <div id="cloze-score-title" class="font-bold text-base sm:text-lg">Kết quả: 0/0 (0%)</div>
+            <div id="cloze-score-sub" class="text-xs sm:text-sm opacity-90"></div>
+          </div>
+        </div>
+        <button onclick="renderClozeTest()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/80 dark:bg-slate-900/60 hover:bg-white">
+          Thử lại bảng này
+        </button>
+      </div>
+
+      <div class="bg-white dark:bg-quizlet-darkCard rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200/80 dark:border-slate-700/70">
+        <div id="cloze-content-area" class="space-y-6"></div>
+        <div class="mt-8 pt-5 border-t border-slate-100 dark:border-slate-700/70 flex flex-wrap items-center justify-between gap-3">
+          <span class="text-xs text-slate-500 dark:text-slate-400">
+            Mẹo: Nhấn <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 font-mono text-[11px]">Tab</kbd> để nhảy nhanh sang ô trống tiếp theo.
+          </span>
+          <button onclick="checkAllCloze()"
+            class="px-6 py-3 rounded-xl text-sm sm:text-base font-bold text-white bg-quizlet-indigo hover:bg-quizlet-indigoHover shadow-sm transition-all ml-auto">
+            ✅ Kiểm tra tất cả
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: LUYỆN ĐỀ CƯƠNG (37 CÂU ESSAY / TRACE / WRITE) ==================== -->
+    <section id="view-exam" class="hidden space-y-5">
+      <!-- Top Exam Dashboard & Mock Exam Generator -->
+      <div class="bg-white dark:bg-quizlet-darkCard rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 dark:border-slate-700/70 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-indigo-100 dark:bg-indigo-950 text-quizlet-indigo dark:text-indigo-300">WRITTEN EXAM SIMULATOR</span>
+              <span id="exam-scope-label" class="text-xs font-bold text-slate-500 dark:text-slate-400">Topic 2</span>
+            </div>
+            <h2 class="text-lg sm:text-xl font-extrabold">Phòng Luyện Đề Cương (Explain • Trace Code • Write Code)</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              Tự động chấm output Trace Code, quét cú pháp bài tự luận, cung cấp Rubric tiêu chí chấm thi giấy & gợi ý 3 bước.
+            </p>
+          </div>
+
+          <!-- Mock Exam Controls -->
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <div id="mock-timer-box" class="hidden items-center gap-2 px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-200 font-mono text-xs sm:text-sm font-bold">
+              <span>⏱️</span>
+              <span id="mock-timer-text">00:00</span>
+            </div>
+            <button id="btn-mock-exam" onclick="toggleMockExam()"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-white bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 shadow-sm transition-all flex items-center gap-1.5">
+              <span>🎲 Bốc đề thi thử (3 câu)</span>
+            </button>
+            <button onclick="togglePaperTips()"
+              class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200">
+              📋 Mẹo thi giấy
+            </button>
+          </div>
+        </div>
+
+        <!-- Collapsible Paper Exam Tips (from Page 1-2 of PDF) -->
+        <div id="paper-exam-tips" class="hidden p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-800/60 text-xs sm:text-sm space-y-2">
+          <div class="font-extrabold text-quizlet-indigo dark:text-indigo-300">📌 Quy tắc ăn trọn điểm thi viết trên giấy (Exam Format):</div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="p-3 rounded-xl bg-white dark:bg-slate-900/70 border border-indigo-100 dark:border-slate-700">
+              <div class="font-bold text-indigo-600 dark:text-indigo-300 mb-1">1. Explain / Compare</div>
+              <p class="text-slate-600 dark:text-slate-300">Nêu định nghĩa + đặc điểm chính + 1 ví dụ code ngắn. Nếu là câu so sánh, <strong>bắt buộc kẻ bảng</strong> mỗi tiêu chí 1 hàng.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-white dark:bg-slate-900/70 border border-indigo-100 dark:border-slate-700">
+              <div class="font-bold text-amber-600 dark:text-amber-300 mb-1">2. Trace Code</div>
+              <p class="text-slate-600 dark:text-slate-300">Ghi giá trị biến từng bước. Phải đúng <strong>kiểu dữ liệu</strong> (<code class="font-mono">5.0</code> khác <code class="font-mono">5</code>, <code class="font-mono">'5'</code> khác <code class="font-mono">5</code>, list <code class="font-mono">[]</code> khác tuple <code class="font-mono">()</code>). Nếu lỗi phải nêu đúng tên lỗi & cách sửa.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-white dark:bg-slate-900/70 border border-indigo-100 dark:border-slate-700">
+              <div class="font-bold text-emerald-600 dark:text-emerald-300 mb-1">3. Write a Program</div>
+              <p class="text-slate-600 dark:text-slate-300">Viết 2-3 dòng ý tưởng thuật toán trước. Thụt lề rõ ràng, không quên dấu hai chấm <code class="font-mono">:</code>, xử lý trường hợp đặc biệt (list rỗng, chia 0) và viết <strong>ví dụ gọi hàm + kết quả</strong>.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter Bar & Progress Summary -->
+        <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <!-- Question Type Filters -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs font-bold text-slate-400 mr-1">Dạng bài:</span>
+            <button onclick="setExamTypeFilter('all')" id="etype-all" class="etype-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900">Tất cả</button>
+            <button onclick="setExamTypeFilter('explain')" id="etype-explain" class="etype-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">📖 Explain / Compare</button>
+            <button onclick="setExamTypeFilter('trace')" id="etype-trace" class="etype-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">🔍 Trace Code</button>
+            <button onclick="setExamTypeFilter('write')" id="etype-write" class="etype-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">💻 Write Code</button>
+          </div>
+
+          <!-- Status Filters -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs font-bold text-slate-400 mr-1">Trạng thái:</span>
+            <button onclick="setExamStatusFilter('all')" id="estatus-all" class="estatus-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-100 text-quizlet-indigo dark:bg-indigo-950 dark:text-indigo-300">Mọi câu</button>
+            <button onclick="setExamStatusFilter('todo')" id="estatus-todo" class="estatus-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">⚪ Chưa làm</button>
+            <button onclick="setExamStatusFilter('review')" id="estatus-review" class="estatus-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">⚠️ Cần ôn lại</button>
+            <button onclick="setExamStatusFilter('mastered')" id="estatus-mastered" class="estatus-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">✅ Đã vững</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Questions List Container -->
+      <div id="exam-questions-container" class="space-y-6">
+        <!-- Injected dynamically -->
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ==================== TOPICS METADATA (ALL 8 TOPICS) ====================
+    const TOPICS_META = [
+      { id: 't1', short: 'Topic 1', title: '1. Variables & Types', fullTitle: 'Topic 1: Variables and simple data types' },
+      { id: 't2', short: 'Topic 2', title: '2. Strings & RegEx', fullTitle: 'Topic 2: Strings and Regular Expressions' },
+      { id: 't3', short: 'Topic 3', title: '3. Data Structures', fullTitle: 'Topic 3: Data structures (list, tuple, set, dict)' },
+      { id: 't4', short: 'Topic 4', title: '4. Control Flow', fullTitle: 'Topic 4: Control flow (if, for, while)' },
+      { id: 't5', short: 'Topic 5', title: '5. Functions & Modules', fullTitle: 'Topic 5: Functions and Modules' },
+      { id: 't6', short: 'Topic 6', title: '6. OOP & Inheritance', fullTitle: 'Topic 6: Object-Oriented Programming (OOP)' },
+      { id: 't7', short: 'Topic 7', title: '7. Files, Exceptions & JSON', fullTitle: 'Topic 7: Files, Exceptions and JSON' },
+      { id: 't8', short: 'Topic 8', title: '8. NumPy', fullTitle: 'Topic 8: NumPy' },
+      { id: 'all', short: 'Tất cả', title: '📚 Tất cả 8 Topics', fullTitle: 'Toàn bộ 8 Topics – Python for Data Science' }
+    ];
+
+    // ==================== DRILL CARDS DATA (ALL 8 TOPICS WITH CLEAR INLINE LABELS) ====================
+    const DRILL_CARDS_DATA = [
+      // --- TOPIC 1 ---
+      {
+        id: "t1_1", topic: "t1", category: "Topic 1 • Variables",
+        promptVi: "Bản chất của biến (variable) trong Python là gì?",
+        segments: [
+          "A ", { ans: "variable", width: 105, caseSensitive: false, label: "biến" },
+          " is a ", { ans: "label", width: 85, caseSensitive: false, label: "nhãn trỏ tới giá trị" },
+          " that points to a value. It is not a \"box\"."
+        ],
+        hint: "Biến giống như cái nhãn (l...) dán vào giá trị, không phải chiếc hộp."
+      },
+      {
+        id: "t1_2", topic: "t1", category: "Topic 1 • Naming Rules & Errors",
+        promptVi: "Quy tắc đặt tên biến và 2 loại lỗi đặt tên:",
+        segments: [
+          "Only letters, numbers and ", { ans: "_", width: 55, caseSensitive: true, isCode: true, label: "gạch dưới" },
+          "; keyword as name → ", { ans: "SyntaxError", width: 135, caseSensitive: true, isCode: true, label: "lỗi cú pháp" },
+          "; undefined/misspelled variable → ", { ans: "NameError", width: 120, caseSensitive: true, isCode: true, label: "lỗi tên biến" }
+        ],
+        hint: "Dấu gạch dưới _, dùng từ khóa làm tên gây lỗi cú pháp (S...Error), gõ sai tên biến gây lỗi tên (N...Error)."
+      },
+      {
+        id: "t1_3", topic: "t1", category: "Topic 1 • Numbers, Multiple Assignment & Constants",
+        promptVi: "Viết số lớn dễ đọc, gán nhiều biến trên 1 dòng và quy ước đặt tên hằng số:",
+        segments: [
+          "Underscores: ", { ans: "14_000_000", width: 130, caseSensitive: true, isCode: true, label: "14 triệu dùng _" },
+          "; multiple assignment: ", { ans: "x, y, z = 0, 0, 0", width: 175, caseSensitive: true, isCode: true, normalizeSpaces: true, label: "x, y, z bằng 0" },
+          "; constant: ", { ans: "MAX_CONNECTIONS", width: 170, caseSensitive: true, isCode: true, label: "hằng số IN HOA" }
+        ],
+        hint: "Dùng _ ngăn cách hàng nghìn; x, y, z = 0, 0, 0; hằng số viết IN HOA toàn bộ."
+      },
+      {
+        id: "t1_4", topic: "t1", category: "Topic 1 • Boolean, Input & Exceptions",
+        promptVi: "Giá trị Boolean, hàm nhập liệu và khối bắt lỗi chuyển kiểu:",
+        segments: [
+          "Boolean: ", { ans: "True", width: 75, caseSensitive: true, isCode: true, label: "đúng" },
+          " / ", { ans: "False", width: 80, caseSensitive: true, isCode: true, label: "sai" },
+          "; ", { ans: "input()", width: 90, caseSensitive: true, isCode: true, label: "hàm nhập" },
+          " returns a string; catch errors with ", { ans: "try", width: 65, caseSensitive: true, isCode: true, label: "khối thử" },
+          " / ", { ans: "except ValueError", width: 180, caseSensitive: true, isCode: true, normalizeSpaces: true, label: "bắt lỗi giá trị" }
+        ],
+        hint: "True/False viết hoa chữ cái đầu; input() trả về chuỗi; khối try / except ValueError."
+      },
+
+      // --- TOPIC 2 ---
+      {
+        id: "t2_1", topic: "t2", category: "Topic 2 • String Basics",
+        promptVi: "Chuỗi nhiều dòng và tính chất bất biến của String:",
+        segments: [
+          "A multiline string uses ", { ans: "'''...'''", width: 115, caseSensitive: true, isCode: true, label: "3 dấu nháy đơn" },
+          ". Strings are ", { ans: "immutable", width: 115, caseSensitive: false, label: "bất biến / không sửa được" }, "."
+        ],
+        hint: "Chuỗi nhiều dòng dùng 3 dấu nháy liên tiếp ('''...'''); tính chất bất biến tiếng Anh là i..."
+      },
+      {
+        id: "t2_2", topic: "t2", category: "Topic 2 • Slicing & Whitespace",
+        promptVi: "Cú pháp cắt chuỗi 3 tham số và 2 ký tự khoảng trắng (xuống dòng, tab):",
+        segments: [
+          "Slicing: ", { ans: "s[start:stop:step]", width: 190, caseSensitive: true, isCode: true, label: "bắt đầu:dừng:bước" },
+          "; whitespace: ", { ans: "\\n", width: 60, caseSensitive: true, isCode: true, label: "new line" },
+          ", ", { ans: "\\t", width: 60, caseSensitive: true, isCode: true, label: "tab" }
+        ],
+        hint: "s[start:stop:step]; dùng gạch chéo ngược \\ kết hợp n (new line) và t (tab)."
+      },
+      {
+        id: "t2_3", topic: "t2", category: "Topic 2 • String Methods (Replace, Find, Split)",
+        promptVi: "Tham số đầy đủ của replace, find (kèm giá trị trả về khi không thấy) và split:",
+        segments: [
+          { ans: "replace(old, new, count)", width: 225, caseSensitive: true, isCode: true, normalizeSpaces: true, label: "thay thế có giới hạn" }, ", ",
+          { ans: "find(value, start, end)", width: 220, caseSensitive: true, isCode: true, normalizeSpaces: true, label: "tìm vị trí" },
+          " (returns ", { ans: "-1", width: 55, caseSensitive: true, isCode: true, label: "nếu không thấy" }, "), ",
+          { ans: "split(separator, maxsplit)", width: 240, caseSensitive: true, isCode: true, normalizeSpaces: true, label: "tách chuỗi" }
+        ],
+        hint: "replace(old, new, count), find(value, start, end) trả về -1 nếu không tìm thấy, split(separator, maxsplit)."
+      },
+      {
+        id: "t2_4", topic: "t2", category: "Topic 2 • NLP & RegEx Raw String",
+        promptVi: "2 ứng dụng trong NLP, tên module RegEx và cú pháp raw string:",
+        segments: [
+          "NLP: ", { ans: "lemmatization", width: 145, caseSensitive: false, label: "đưa về từ gốc" },
+          ", ", { ans: "bag of words", width: 135, caseSensitive: false, label: "túi từ" },
+          ". RegEx module ", { ans: "re", width: 60, caseSensitive: true, isCode: true, label: "tên module" },
+          ", raw string ", { ans: "r'...'", width: 90, caseSensitive: true, isCode: true, label: "chuỗi thô" }
+        ],
+        hint: "lemmatization, bag of words; module re; raw string bắt đầu bằng chữ r trước dấu nháy."
+      },
+      {
+        id: "t2_5", topic: "t2", category: "Topic 2 • RegEx Metacharacters",
+        promptVi: "Các ký tự đại diện (Metacharacters) trong RegEx:",
+        segments: [
+          { ans: "[]", width: 60, caseSensitive: true, isCode: true, label: "tập ký tự" }, ", ",
+          { ans: "^", width: 55, caseSensitive: true, isCode: true, label: "bắt đầu chuỗi" }, ", ",
+          { ans: "$", width: 55, caseSensitive: true, isCode: true, label: "kết thúc chuỗi" }, ", ",
+          { ans: "*", width: 55, caseSensitive: true, isCode: true, label: "0 hoặc nhiều" }, ", ",
+          { ans: "+", width: 55, caseSensitive: true, isCode: true, label: "1 hoặc nhiều" }, ", ",
+          { ans: "?", width: 55, caseSensitive: true, isCode: true, label: "0 hoặc 1" }, ", ",
+          { ans: "{n}", width: 65, caseSensitive: true, isCode: true, label: "đúng n lần" }, ", ",
+          { ans: "|", width: 55, caseSensitive: true, isCode: true, label: "hoặc (or)" }, ", ",
+          { ans: "()", width: 60, caseSensitive: true, isCode: true, label: "capture group" }, ", ",
+          { ans: "\\", width: 55, caseSensitive: true, isCode: true, label: "escape" }
+        ],
+        hint: "Đọc kỹ nhãn tiếng Việt bên cạnh từng ô trống để điền đúng ký hiệu RegEx."
+      },
+      {
+        id: "t2_6", topic: "t2", category: "Topic 2 • RegEx Special Sequences & Functions",
+        promptVi: "7 Special sequences và 4 hàm RegEx (đã gắn nhãn chức năng rõ ràng cho từng ô):",
+        segments: [
+          "\\d / ", { ans: "\\D", width: 60, caseSensitive: true, isCode: true, label: "không phải số" }, ", ",
+          { ans: "\\w", width: 60, caseSensitive: true, isCode: true, label: "chữ/số/_" }, " / ",
+          { ans: "\\W", width: 60, caseSensitive: true, isCode: true, label: "không phải chữ/số/_" }, ", ",
+          { ans: "\\s", width: 60, caseSensitive: true, isCode: true, label: "khoảng trắng" }, " / ",
+          { ans: "\\S", width: 60, caseSensitive: true, isCode: true, label: "không khoảng trắng" }, ", ",
+          { ans: "\\b", width: 60, caseSensitive: true, isCode: true, label: "ranh giới từ" }, "; ",
+          { ans: "re.findall()", width: 130, caseSensitive: true, isCode: true, label: "tìm tất cả → list" }, ", ",
+          { ans: "re.search()", width: 125, caseSensitive: true, isCode: true, label: "khớp đầu tiên" },
+          " (", { ans: ".group()", width: 100, caseSensitive: true, isCode: true, label: "lấy chuỗi khớp" }, "), ",
+          { ans: "re.split()", width: 115, caseSensitive: true, isCode: true, label: "tách chuỗi" }, ", ",
+          { ans: "re.sub()", width: 105, caseSensitive: true, isCode: true, label: "thay thế" }
+        ],
+        hint: "Chữ thường là khớp, chữ IN HOA là phủ định (D=Digit, W=Word, S=Space, b=Boundary). Hàm có tiền tố re. và ngoặc ()."
+      },
+
+      // --- TOPIC 3 ---
+      {
+        id: "t3_1", topic: "t3", category: "Topic 3 • List Operations & Copy",
+        promptVi: "Lỗi vượt chỉ số list, xóa phần tử và cách sao chép list độc lập:",
+        segments: [
+          "Index out of range → ", { ans: "IndexError", width: 120, caseSensitive: true, isCode: true, label: "lỗi vượt chỉ số" },
+          "; ", { ans: "remove()", width: 105, caseSensitive: true, isCode: true, label: "xóa theo giá trị" },
+          " removes only the first match; copy a list with ", { ans: "lst[:]", width: 85, caseSensitive: true, isCode: true, label: "cắt toàn bộ" },
+          " or ", { ans: "lst.copy()", width: 115, caseSensitive: true, isCode: true, label: "phương thức copy" }
+        ],
+        hint: "IndexError; remove() xóa theo giá trị khớp đầu tiên; sao chép bằng lst[:] hoặc lst.copy()."
+      },
+      {
+        id: "t3_2", topic: "t3", category: "Topic 3 • Tuple & Set",
+        promptVi: "Tính chất của Tuple, cách tạo Set rỗng và hàm xóa không báo lỗi:",
+        segments: [
+          "Tuple is ", { ans: "immutable", width: 115, caseSensitive: false, label: "bất biến" },
+          "; empty set is ", { ans: "set()", width: 80, caseSensitive: true, isCode: true, label: "khởi tạo set rỗng" },
+          " (because {} is an empty dict); ", { ans: "discard()", width: 110, caseSensitive: true, isCode: true, label: "xóa không báo lỗi" }, " (no error)."
+        ],
+        hint: "Tuple không sửa được (immutable); {} là dict rỗng nên set rỗng phải dùng set(); discard() không gây KeyError."
+      },
+      {
+        id: "t3_3", topic: "t3", category: "Topic 3 • Dictionary",
+        promptVi: "Lỗi thiếu key trong dict, cách truy cập an toàn và 3 phương thức duyệt dict:",
+        segments: [
+          "Missing key → ", { ans: "KeyError", width: 110, caseSensitive: true, isCode: true, label: "lỗi khóa" },
+          "; safer access: ", { ans: "d.get(key, default)", width: 185, caseSensitive: true, isCode: true, normalizeSpaces: true, label: "truy cập an toàn" },
+          "; loop with ", { ans: ".items()", width: 95, caseSensitive: true, isCode: true, label: "cặp key-value" },
+          ", ", { ans: ".keys()", width: 85, caseSensitive: true, isCode: true, label: "danh sách khóa" },
+          ", ", { ans: ".values()", width: 100, caseSensitive: true, isCode: true, label: "danh sách giá trị" }
+        ],
+        hint: "d[key] thiếu khóa báo KeyError; dùng d.get(key, default) để tránh lỗi; duyệt bằng .items(), .keys(), .values()."
+      },
+
+      // --- TOPIC 4 ---
+      {
+        id: "t4_1", topic: "t4", category: "Topic 4 • Control Flow (if, for, while)",
+        promptVi: "Kiểm tra list rỗng, khối else của vòng lặp for và lệnh thoát/bỏ qua vòng lặp:",
+        segments: [
+          "Check non-empty list: ", { ans: "if lst:", width: 95, caseSensitive: true, isCode: true, label: "điều kiện list" },
+          "; in for...break...else, ", { ans: "else", width: 75, caseSensitive: true, isCode: true, label: "khối chạy khi không break" },
+          " runs only if loop did not stop with ", { ans: "break", width: 80, caseSensitive: true, isCode: true, label: "lệnh ngắt vòng lặp" },
+          "; ", { ans: "continue", width: 100, caseSensitive: true, isCode: true, label: "bỏ qua lượt hiện tại" }, " skips to next round."
+        ],
+        hint: "if lst: kiểm tra list có phần tử; khối else chỉ chạy khi vòng for kết thúc tự nhiên không gặp break; continue nhảy sang vòng tiếp."
+      },
+
+      // --- TOPIC 5 ---
+      {
+        id: "t5_1", topic: "t5", category: "Topic 5 • Parameters, *args, **kwargs",
+        promptVi: "Lỗi truyền sai số lượng đối số và thứ tự chuẩn của 4 loại tham số:",
+        segments: [
+          "Too few/many arguments → ", { ans: "TypeError", width: 115, caseSensitive: true, isCode: true, label: "lỗi kiểu/số đối số" },
+          "; order: normal → ", { ans: "*args", width: 80, caseSensitive: true, isCode: true, label: "gom vào tuple" },
+          " → default values → ", { ans: "**kwargs", width: 105, caseSensitive: true, isCode: true, label: "gom vào dict" }
+        ],
+        hint: "Truyền thiếu/thừa đối số gây TypeError; thứ tự: tham số thường → *args → tham số mặc định → **kwargs."
+      },
+      {
+        id: "t5_2", topic: "t5", category: "Topic 5 • Generator, Lambda & Functional Tools",
+        promptVi: "Từ khóa tạo generator, hàm ẩn danh 1 dòng và cách import reduce:",
+        segments: [
+          { ans: "yield", width: 80, caseSensitive: true, isCode: true, label: "tạo generator" },
+          " creates a generator; ", { ans: "lambda x: x**2", width: 155, caseSensitive: true, isCode: true, normalizeSpaces: true, label: "hàm ẩn danh bình phương" },
+          "; ", { ans: "from functools import reduce", width: 255, caseSensitive: true, isCode: true, normalizeSpaces: true, label: "lệnh import reduce" }
+        ],
+        hint: "yield tạm dừng và giữ trạng thái generator; lambda x: x**2; reduce nằm trong thư viện functools."
+      },
+
+      // --- TOPIC 6 ---
+      {
+        id: "t6_1", topic: "t6", category: "Topic 6 • OOP & Inheritance",
+        promptVi: "Hàm khởi tạo (constructor), tham chiếu đối tượng hiện tại và gọi constructor lớp cha:",
+        segments: [
+          "Constructor: ", { ans: "__init__", width: 105, caseSensitive: true, isCode: true, label: "2 gạch dưới mỗi bên" },
+          "; ", { ans: "self", width: 75, caseSensitive: true, isCode: true, label: "đối tượng hiện tại" },
+          " refers to the object itself; call parent init: ", { ans: "super().__init__(...)", width: 195, caseSensitive: true, isCode: true, label: "gọi __init__ lớp cha" }
+        ],
+        hint: "__init__ có 2 dấu gạch dưới ở đầu và cuối; tham số đầu tiên luôn là self; gọi lớp cha bằng super().__init__(...)."
+      },
+
+      // --- TOPIC 7 ---
+      {
+        id: "t7_1", topic: "t7", category: "Topic 7 • Files, Exceptions & JSON",
+        promptVi: "Mở file tự động đóng, 3 chế độ ghi/đọc file và 2 hàm đọc/ghi JSON:",
+        segments: [
+          { ans: "with open('file.txt') as f:", width: 245, caseSensitive: true, isCode: true, label: "mở file an toàn" },
+          "; modes: ", { ans: "'w'", width: 55, caseSensitive: true, isCode: true, label: "ghi đè" },
+          ", ", { ans: "'a'", width: 55, caseSensitive: true, isCode: true, label: "ghi nối tiếp" },
+          ", ", { ans: "'r'", width: 55, caseSensitive: true, isCode: true, label: "đọc (mặc định)" },
+          "; JSON: ", { ans: "json.dump(obj, f)", width: 175, caseSensitive: true, isCode: true, normalizeSpaces: true, label: "ghi ra file JSON" },
+          ", ", { ans: "json.load(f)", width: 135, caseSensitive: true, isCode: true, label: "đọc từ file JSON" }
+        ],
+        hint: "with open(...) as f: tự đóng file; 'w'=write, 'a'=append, 'r'=read; json.dump() ghi, json.load() đọc."
+      },
+
+      // --- TOPIC 8 ---
+      {
+        id: "t8_1", topic: "t8", category: "Topic 8 • NumPy Basics & View vs Copy",
+        promptVi: "Tên kiểu mảng NumPy, 6 thuộc tính của mảng và cách tạo bản sao độc lập:",
+        segments: [
+          "NumPy array type: ", { ans: "ndarray", width: 95, caseSensitive: true, isCode: true, label: "mảng N chiều" },
+          "; attributes: ", { ans: "ndim", width: 70, caseSensitive: true, isCode: true, label: "số chiều" },
+          ", ", { ans: "shape", width: 75, caseSensitive: true, isCode: true, label: "kích thước" },
+          ", ", { ans: "size", width: 65, caseSensitive: true, isCode: true, label: "tổng phần tử" },
+          ", ", { ans: "dtype", width: 75, caseSensitive: true, isCode: true, label: "kiểu dữ liệu" },
+          "; slice returns a view, use ", { ans: ".copy()", width: 90, caseSensitive: true, isCode: true, label: "tạo bản sao độc lập" }
+        ],
+        hint: "ndarray; 4 thuộc tính hay hỏi nhất là ndim, shape, size, dtype; slice là view nên phải dùng .copy() để tách biệt."
+      },
+      {
+        id: "t8_2", topic: "t8", category: "Topic 8 • NumPy Boolean Mask & Sorting",
+        promptVi: "3 toán tử logic kết hợp boolean mask trong NumPy và hàm sắp xếp trả về chỉ số:",
+        segments: [
+          "Combine boolean conditions: ", { ans: "&", width: 50, caseSensitive: true, isCode: true, label: "AND theo phần tử" },
+          ", ", { ans: "|", width: 50, caseSensitive: true, isCode: true, label: "OR theo phần tử" },
+          ", ", { ans: "~", width: 50, caseSensitive: true, isCode: true, label: "NOT theo phần tử" },
+          "; return sorted indices: ", { ans: "np.argsort()", width: 135, caseSensitive: true, isCode: true, label: "trả về index đã xếp" }
+        ],
+        hint: "Trong NumPy không dùng and/or/not mà dùng &, |, ~; hàm trả về chỉ số sắp xếp là np.argsort()."
+      }
+    ];
+
+    // ==================== FULL CLOZE SHEETS (ALL 8 TOPICS WITH CLEAR LABELS) ====================
+    const CLOZE_SHEETS = {
+      t1: {
+        title: "Topic 1: Variables and simple data types",
+        bullets: [
+          ["A ", { ans: "variable", minDiff: 1, width: 95, caseSensitive: false, label: "biến" }, " is a ", { ans: "label", minDiff: 1, width: 80, caseSensitive: false, label: "nhãn" }, " that points to a value. It is not a \"box\"."],
+          ["Naming rules: only letters, numbers and ", { ans: "_", minDiff: 1, width: 50, caseSensitive: true, isCode: true, label: "gạch dưới" }, "; do not start with a number; keyword as name → ", { ans: "SyntaxError", minDiff: 1, width: 130, caseSensitive: true, isCode: true, label: "lỗi cú pháp" }, "; undefined variable → ", { ans: "NameError", minDiff: 1, width: 115, caseSensitive: true, isCode: true, label: "lỗi tên" }, "."],
+          ["Numbers: ", { ans: "integer", minDiff: 2, width: 85, caseSensitive: false, label: "số nguyên" }, ", ", { ans: "float", minDiff: 2, width: 75, caseSensitive: false, label: "số thực" }, "; underscores ", { ans: "14_000_000", minDiff: 3, width: 125, caseSensitive: true, isCode: true, label: "14 triệu" }, "; multiple assignment ", { ans: "x, y, z = 0, 0, 0", minDiff: 2, width: 170, caseSensitive: true, isCode: true, normalizeSpaces: true, label: "gán 3 biến = 0" }, "; constant in CAPITAL letters ", { ans: "MAX_CONNECTIONS", minDiff: 2, width: 165, caseSensitive: true, isCode: true, label: "hằng số" }, "."],
+          ["Boolean: ", { ans: "True", minDiff: 1, width: 70, caseSensitive: true, isCode: true, label: "đúng" }, " / ", { ans: "False", minDiff: 1, width: 75, caseSensitive: true, isCode: true, label: "sai" }, "; logical operators ", { ans: "and", minDiff: 2, width: 60, caseSensitive: true, isCode: true, label: "và" }, ", ", { ans: "or", minDiff: 2, width: 55, caseSensitive: true, isCode: true, label: "hoặc" }, ", ", { ans: "not", minDiff: 2, width: 60, caseSensitive: true, isCode: true, label: "phủ định" }, "."],
+          ["Type checking / conversion: ", { ans: "type()", minDiff: 1, width: 80, caseSensitive: true, isCode: true, label: "xem kiểu" }, ", ", { ans: "int()", minDiff: 3, width: 70, caseSensitive: true, isCode: true, label: "ép số nguyên" }, ", ", { ans: "float()", minDiff: 3, width: 80, caseSensitive: true, isCode: true, label: "ép số thực" }, ", ", { ans: "str()", minDiff: 3, width: 70, caseSensitive: true, isCode: true, label: "ép chuỗi" }, "."],
+          ["User input: ", { ans: "input()", minDiff: 1, width: 85, caseSensitive: true, isCode: true, label: "nhập dữ liệu" }, " always returns a string → convert with int() / float(); catch errors with ", { ans: "try", minDiff: 2, width: 60, caseSensitive: true, isCode: true, label: "khối thử" }, " / ", { ans: "except ValueError", minDiff: 1, width: 175, caseSensitive: true, isCode: true, normalizeSpaces: true, label: "bắt lỗi giá trị" }, "."],
+          ["Comments start with ", { ans: "#", minDiff: 1, width: 50, caseSensitive: true, isCode: true, label: "dấu thăng" }, "; The Zen of Python (", { ans: "import this", minDiff: 2, width: 125, caseSensitive: true, isCode: true, normalizeSpaces: true, label: "triết lý Python" }, ")."]
+        ]
+      },
+      t2: {
+        title: "Topic 2: Strings and Regular Expressions",
+        bullets: [
+          ["A string is written with ", { ans: "'...'", minDiff: 2, width: 70, caseSensitive: true, isCode: true, label: "nháy đơn" }, " or ", { ans: '"..."', minDiff: 2, width: 70, caseSensitive: true, isCode: true, label: "nháy kép" }, "; a multiline string uses ", { ans: "'''...'''", minDiff: 1, width: 105, caseSensitive: true, isCode: true, label: "3 nháy đơn" }, ". Strings are ", { ans: "immutable", minDiff: 1, width: 110, caseSensitive: false, label: "bất biến" }, "."],
+          ["Basic operations: concatenation ", { ans: "+", minDiff: 2, width: 50, caseSensitive: true, isCode: true, label: "nối chuỗi" }, ", f-string ", { ans: 'f"{name}"', minDiff: 1, width: 110, caseSensitive: true, isCode: true, label: "chuỗi định dạng" }, ", slicing ", { ans: "s[start:stop:step]", minDiff: 1, width: 185, caseSensitive: true, isCode: true, label: "cắt chuỗi" }, ", ", { ans: "len()", minDiff: 2, width: 70, caseSensitive: true, isCode: true, label: "độ dài" }, "; whitespace ", { ans: "\\n", minDiff: 1, width: 55, caseSensitive: true, isCode: true, label: "xuống dòng" }, ", ", { ans: "\\t", minDiff: 1, width: 55, caseSensitive: true, isCode: true, label: "tab" }, "."],
+          ["String methods: ", { ans: ".title()", minDiff: 3, width: 90, caseSensitive: true, isCode: true, label: "hoa đầu từ" }, ", ", { ans: ".upper()", minDiff: 3, width: 90, caseSensitive: true, isCode: true, label: "IN HOA" }, ", ", { ans: ".lower()", minDiff: 3, width: 90, caseSensitive: true, isCode: true, label: "in thường" }, ", ", { ans: ".strip()", minDiff: 1, width: 90, caseSensitive: true, isCode: true, label: "gọt 2 đầu" }, ", ", { ans: ".lstrip()", minDiff: 2, width: 95, caseSensitive: true, isCode: true, label: "gọt trái" }, ", ", { ans: ".rstrip()", minDiff: 2, width: 95, caseSensitive: true, isCode: true, label: "gọt phải" }, ", ", { ans: "replace(old, new, count)", minDiff: 1, width: 220, caseSensitive: true, isCode: true, normalizeSpaces: true, label: "thay thế" }, ", ", { ans: "find(value, start, end)", minDiff: 1, width: 215, caseSensitive: true, isCode: true, normalizeSpaces: true, label: "tìm vị trí" }, " (returns ", { ans: "-1", minDiff: 1, width: 55, caseSensitive: true, isCode: true, label: "không thấy" }, "), ", { ans: "split(separator, maxsplit)", minDiff: 1, width: 235, caseSensitive: true, isCode: true, normalizeSpaces: true, label: "tách chuỗi" }, ", ", { ans: "join()", minDiff: 2, width: 80, caseSensitive: true, isCode: true, label: "nối list" }, ", ", { ans: "count()", minDiff: 2, width: 85, caseSensitive: true, isCode: true, label: "đếm" }, "."],
+          ["Use in NLP: ", { ans: "lemmatization", minDiff: 1, width: 140, caseSensitive: false, label: "đưa về từ gốc" }, ", ", { ans: "bag of words", minDiff: 1, width: 130, caseSensitive: false, label: "túi từ" }, "."],
+          ["RegEx (module ", { ans: "re", minDiff: 1, width: 55, caseSensitive: true, isCode: true, label: "tên module" }, "). Write patterns as raw strings ", { ans: "r'...'", minDiff: 1, width: 85, caseSensitive: true, isCode: true, label: "raw string" }, ":", {
+            subBullets: [
+              ["Metacharacters: ", { ans: "[]", minDiff: 1, width: 55, caseSensitive: true, isCode: true, label: "tập ký tự" }, ", ", { ans: "^", minDiff: 1, width: 50, caseSensitive: true, isCode: true, label: "bắt đầu" }, ", ", { ans: "$", minDiff: 1, width: 50, caseSensitive: true, isCode: true, label: "kết thúc" }, ", ", { ans: "*", minDiff: 2, width: 50, caseSensitive: true, isCode: true, label: "0+ lần" }, ", ", { ans: "+", minDiff: 2, width: 50, caseSensitive: true, isCode: true, label: "1+ lần" }, ", ", { ans: "?", minDiff: 2, width: 50, caseSensitive: true, isCode: true, label: "0 hoặc 1" }, ", ", { ans: "{n}", minDiff: 1, width: 65, caseSensitive: true, isCode: true, label: "đúng n lần" }, ", ", { ans: "|", minDiff: 2, width: 50, caseSensitive: true, isCode: true, label: "hoặc" }, ", ", { ans: "()", minDiff: 2, width: 55, caseSensitive: true, isCode: true, label: "nhóm" }, ", ", { ans: "\\", minDiff: 1, width: 50, caseSensitive: true, isCode: true, label: "escape" }, "."],
+              ["Special sequences: ", { ans: "\\d", minDiff: 1, width: 55, caseSensitive: true, isCode: true, label: "chữ số" }, ", ", { ans: "\\D", minDiff: 2, width: 55, caseSensitive: true, isCode: true, label: "không phải số" }, ", ", { ans: "\\w", minDiff: 1, width: 55, caseSensitive: true, isCode: true, label: "chữ/số/_" }, ", ", { ans: "\\W", minDiff: 2, width: 55, caseSensitive: true, isCode: true, label: "không chữ/số/_" }, ", ", { ans: "\\s", minDiff: 1, width: 55, caseSensitive: true, isCode: true, label: "khoảng trắng" }, ", ", { ans: "\\S", minDiff: 2, width: 55, caseSensitive: true, isCode: true, label: "không khoảng trắng" }, ", ", { ans: "\\b", minDiff: 1, width: 55, caseSensitive: true, isCode: true, label: "ranh giới từ" }, "."],
+              ["Functions: ", { ans: "re.findall()", minDiff: 1, width: 120, caseSensitive: true, isCode: true, label: "tìm tất cả" }, ", ", { ans: "re.search()", minDiff: 1, width: 115, caseSensitive: true, isCode: true, label: "khớp đầu tiên" }, " (get with ", { ans: ".group()", minDiff: 1, width: 95, caseSensitive: true, isCode: true, label: "lấy chuỗi" }, "), ", { ans: "re.split()", minDiff: 2, width: 110, caseSensitive: true, isCode: true, label: "tách chuỗi" }, ", ", { ans: "re.sub()", minDiff: 2, width: 100, caseSensitive: true, isCode: true, label: "thay thế" }, "."]
+            ]
+          }]
+        ]
+      },
+      t3: {
+        title: "Topic 3: Data structures (list, tuple, set, dictionary)",
+        bullets: [
+          ["List []: ordered and mutable; out of range → ", { ans: "IndexError", minDiff: 1, width: 115, caseSensitive: true, isCode: true, label: "lỗi chỉ số" }, "; copy with ", { ans: "lst[:]", width: 80, minDiff: 1, caseSensitive: true, isCode: true, label: "cắt toàn bộ" }, " or ", { ans: "lst.copy()", minDiff: 1, width: 110, caseSensitive: true, isCode: true, label: "sao chép" }, "."],
+          ["Sort: ", { ans: "sort()", minDiff: 2, width: 80, caseSensitive: true, isCode: true, label: "sửa list gốc" }, " (in-place), ", { ans: "sorted()", minDiff: 2, width: 95, caseSensitive: true, isCode: true, label: "trả về list mới" }, " (new list), ", { ans: "reverse()", minDiff: 2, width: 100, caseSensitive: true, isCode: true, label: "đảo ngược" }, "."],
+          ["Tuple (): ordered and ", { ans: "immutable", minDiff: 1, width: 110, caseSensitive: false, label: "bất biến" }, ". Set {1, 2, 3}: unordered, no duplicates; empty set is ", { ans: "set()", minDiff: 1, width: 80, caseSensitive: true, isCode: true, label: "set rỗng" }, "; ", { ans: "discard()", minDiff: 2, width: 105, caseSensitive: true, isCode: true, label: "xóa không lỗi" }, "."],
+          ["Dictionary {key: value}: missing key → ", { ans: "KeyError", minDiff: 1, width: 105, caseSensitive: true, isCode: true, label: "lỗi thiếu khóa" }, "; safe access: ", { ans: "d.get(key, default)", minDiff: 1, width: 180, caseSensitive: true, isCode: true, normalizeSpaces: true, label: "truy cập an toàn" }, "; loop with ", { ans: ".items()", minDiff: 2, width: 90, caseSensitive: true, isCode: true, label: "cặp k-v" }, ", ", { ans: ".keys()", minDiff: 2, width: 85, caseSensitive: true, isCode: true, label: "khóa" }, ", ", { ans: ".values()", minDiff: 2, width: 95, caseSensitive: true, isCode: true, label: "giá trị" }, "."]
+        ]
+      },
+      t4: {
+        title: "Topic 4: Control flow (if, for, while)",
+        bullets: [
+          ["Conditional tests: ==, !=, <, >=, and / or, in / not in; check non-empty list with ", { ans: "if lst:", minDiff: 1, width: 95, caseSensitive: true, isCode: true, label: "kiểm tra list có phần tử" }, "."],
+          ["for...break...else: the ", { ans: "else", minDiff: 1, width: 70, caseSensitive: true, isCode: true, label: "khối chạy khi kết thúc tự nhiên" }, " block runs only if the loop did not stop with ", { ans: "break", minDiff: 1, width: 80, caseSensitive: true, isCode: true, label: "lệnh thoát vòng lặp" }, "."],
+          ["while loop: ", { ans: "break", minDiff: 2, width: 80, caseSensitive: true, isCode: true, label: "thoát hẳn" }, " exits loop; ", { ans: "continue", minDiff: 1, width: 100, caseSensitive: true, isCode: true, label: "bỏ qua lượt này" }, " skips to next round."]
+        ]
+      },
+      t5: {
+        title: "Topic 5: Functions and Modules",
+        bullets: [
+          ["Too few or too many arguments → ", { ans: "TypeError", minDiff: 1, width: 115, caseSensitive: true, isCode: true, label: "lỗi đối số" }, "; keep original list unchanged by passing ", { ans: "func(lst[:])", minDiff: 2, width: 135, caseSensitive: true, isCode: true, label: "truyền bản sao" }, "."],
+          ["Parameter order: normal → ", { ans: "*args", minDiff: 1, width: 80, caseSensitive: true, isCode: true, label: "tuple đối số" }, " → default values → ", { ans: "**kwargs", minDiff: 1, width: 105, caseSensitive: true, isCode: true, label: "dict đối số từ khóa" }, "."],
+          [{ ans: "yield", minDiff: 1, width: 75, caseSensitive: true, isCode: true, label: "tạo generator" }, " creates a generator; ", { ans: "lambda x: x**2", minDiff: 2, width: 150, caseSensitive: true, isCode: true, normalizeSpaces: true, label: "hàm ẩn danh" }, "; ", { ans: "from functools import reduce", minDiff: 1, width: 250, caseSensitive: true, isCode: true, normalizeSpaces: true, label: "import reduce" }, "."]
+        ]
+      },
+      t6: {
+        title: "Topic 6: Object-Oriented Programming (OOP)",
+        bullets: [
+          ["Constructor: ", { ans: "__init__", minDiff: 1, width: 105, caseSensitive: true, isCode: true, label: "hàm khởi tạo" }, "; ", { ans: "self", minDiff: 1, width: 75, caseSensitive: true, isCode: true, label: "đối tượng hiện tại" }, " refers to the object itself."],
+          ["Inheritance: ", { ans: "class ElectricCar(Car):", minDiff: 2, width: 215, caseSensitive: true, isCode: true, label: "khai báo lớp con" }, "; call parent constructor with ", { ans: "super().__init__(...)", minDiff: 1, width: 195, caseSensitive: true, isCode: true, label: "gọi __init__ lớp cha" }, "."]
+        ]
+      },
+      t7: {
+        title: "Topic 7: Files, Exceptions and JSON",
+        bullets: [
+          ["Open file safely: ", { ans: "with open('file.txt') as f:", minDiff: 1, width: 240, caseSensitive: true, isCode: true, label: "tự động đóng file" }, "; modes: ", { ans: "'w'", minDiff: 2, width: 55, caseSensitive: true, isCode: true, label: "ghi đè" }, ", ", { ans: "'a'", minDiff: 2, width: 55, caseSensitive: true, isCode: true, label: "ghi nối" }, ", ", { ans: "'r'", minDiff: 2, width: 55, caseSensitive: true, isCode: true, label: "đọc" }, "."],
+          ["Exceptions: ", { ans: "try", minDiff: 2, width: 60, caseSensitive: true, isCode: true, label: "thử" }, " → ", { ans: "except", minDiff: 2, width: 85, caseSensitive: true, isCode: true, label: "bắt lỗi" }, " → ", { ans: "else", minDiff: 1, width: 70, caseSensitive: true, isCode: true, label: "chạy khi không lỗi" }, " → ", { ans: "finally", minDiff: 1, width: 85, caseSensitive: true, isCode: true, label: "luôn luôn chạy" }, "; silent fail with ", { ans: "pass", minDiff: 2, width: 70, caseSensitive: true, isCode: true, label: "bỏ qua im lặng" }, "."],
+          ["JSON: ", { ans: "json.dump(obj, f)", minDiff: 1, width: 170, caseSensitive: true, isCode: true, normalizeSpaces: true, label: "ghi JSON" }, " to write, ", { ans: "json.load(f)", minDiff: 1, width: 130, caseSensitive: true, isCode: true, label: "đọc JSON" }, " to read."]
+        ]
+      },
+      t8: {
+        title: "Topic 8: NumPy",
+        bullets: [
+          ["Array type: ", { ans: "ndarray", minDiff: 1, width: 95, caseSensitive: true, isCode: true, label: "mảng N chiều" }, "; attributes: ", { ans: "ndim", minDiff: 2, width: 70, caseSensitive: true, isCode: true, label: "số chiều" }, ", ", { ans: "shape", minDiff: 1, width: 75, caseSensitive: true, isCode: true, label: "kích thước" }, ", ", { ans: "size", minDiff: 2, width: 65, caseSensitive: true, isCode: true, label: "số phần tử" }, ", ", { ans: "dtype", minDiff: 1, width: 75, caseSensitive: true, isCode: true, label: "kiểu dữ liệu" }, "."],
+          ["View vs Copy: a slice returns a view; use ", { ans: ".copy()", minDiff: 1, width: 90, caseSensitive: true, isCode: true, label: "tạo bản sao độc lập" }, ". ", { ans: "axis=0", minDiff: 2, width: 85, caseSensitive: true, isCode: true, label: "theo hàng dọc" }, " works down rows, ", { ans: "axis=1", minDiff: 2, width: 85, caseSensitive: true, isCode: true, label: "theo hàng ngang" }, " across columns."],
+          ["Boolean masks: combine with ", { ans: "&", minDiff: 1, width: 50, caseSensitive: true, isCode: true, label: "AND" }, ", ", { ans: "|", minDiff: 1, width: 50, caseSensitive: true, isCode: true, label: "OR" }, ", ", { ans: "~", minDiff: 1, width: 50, caseSensitive: true, isCode: true, label: "NOT" }, "; ", { ans: "np.argsort()", minDiff: 1, width: 130, caseSensitive: true, isCode: true, label: "chỉ số đã xếp" }, ", ", { ans: "np.partition(arr, K)", minDiff: 2, width: 185, caseSensitive: true, isCode: true, normalizeSpaces: true, label: "chia K phần tử nhỏ nhất" }, "."]
+        ]
+      }
+    };
+
+    // ==================== COMPLETE 37 EXAM QUESTIONS DATABASE (Q1.1 -> Q8.5) ====================
+    const EXAM_QUESTIONS = [
+      // --- TOPIC 1 ---
+      {
+        id: "q1_1", topic: "t1", codeNum: "Question 1.1", type: "explain",
+        title: "Why do we say a variable is a \"label\" and not a \"box\"? List the rules for naming variables. Give 2 valid names and 2 invalid names.",
+        hints: [
+          "Bước 1 (Tư duy): Phân biệt cách lưu trữ trong bộ nhớ (tham chiếu tới đối tượng thay vì chứa giá trị). Nhớ đủ 3 quy tắc đặt tên + 2 loại lỗi (SyntaxError, NameError).",
+          "Bước 2 (Khung sườn): 1) Label vs Box (reference to object in memory). 2) Rules: letters/numbers/_, no leading digit, no keywords/built-ins. 3) Valid: user_name, score2 | Invalid: 2score, for.",
+          "Bước 3 (Đáp án đầy đủ bên dưới)"
+        ],
+        requiredKeywords: ["label", "box", "underscore", "keyword", "SyntaxError", "NameError"],
+        rubric: [
+          "Giải thích được biến là nhãn tham chiếu (reference/label) trỏ tới giá trị trong bộ nhớ, không phải chiếc hộp vật lý.",
+          "Nêu đủ 3 quy tắc: chỉ dùng chữ cái, số, dấu _; không bắt đầu bằng số; không trùng keywords hoặc built-in functions.",
+          "Nêu được lỗi SyntaxError (dùng keyword) và NameError (biến chưa định nghĩa / gõ sai).",
+          "Cho đủ 2 tên hợp lệ và 2 tên không hợp lệ kèm giải thích."
+        ],
+        solutionHtml: `
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>Label vs. Box:</strong> A variable does not physically store a value inside a container; instead, it is a named reference (label) pointing to an object/value in memory. Multiple variables can point to the same object.</li>
+            <li><strong>Naming rules:</strong>
+              <br>1. Only contain letters (<code>a-z</code>, <code>A-Z</code>), numbers (<code>0-9</code>), and underscores (<code>_</code>).
+              <br>2. Cannot start with a number.
+              <br>3. Cannot use Python keywords (e.g., <code>for</code>, <code>if</code>) or built-in function names (e.g., <code>print</code>). Using a keyword causes <code>SyntaxError</code>; referencing an undefined/misspelled variable causes <code>NameError</code>.
+            </li>
+            <li><strong>Examples:</strong> Valid: <code>student_score</code>, <code>total2</code>. Invalid: <code>2nd_item</code> (starts with a number), <code>class</code> (reserved keyword).</li>
+          </ul>`
+      },
+      {
+        id: "q1_2", topic: "t1", codeNum: "Question 1.2", type: "trace",
+        title: "What is the output if the user types 5? Explain each value and its data type.",
+        code: `a = input("Enter a number: ")   # the user types 5\nprint(a * 2, int(a) * 2, type(a), 7 / 2, 7 // 2, 7 % 2)`,
+        expectedOutput: "55 10 <class 'str'> 3.5 3 1",
+        altOutputs: ["55 10 <class 'str'> 3.5 3 1"],
+        hints: [
+          "Bước 1 (Tư duy): Hàm input() LUÔN trả về kiểu chuỗi (str), không phải số! Nhân chuỗi với 2 sẽ lặp lại chuỗi đó.",
+          "Bước 2 (Khung sườn): a = '5' -> a*2 = '55'; int('5')*2 = 10; type(a) = <class 'str'>; 7/2 (float) = 3.5; 7//2 (floor) = 3; 7%2 (modulo) = 1.",
+          "Bước 3 (Đáp án & Bảng Trace đầy đủ bên dưới)"
+        ],
+        traceSteps: [
+          { step: "a = input(...)", val: "a = '5' (str)", note: "input() luôn trả về chuỗi ký tự" },
+          { step: "a * 2", val: "'55'", note: "Chuỗi nhân 2 sẽ lặp lại 2 lần" },
+          { step: "int(a) * 2", val: "10", note: "Ép '5' thành số nguyên 5 rồi nhân 2" },
+          { step: "type(a)", val: "<class 'str'>", note: "Biến gốc a vẫn là chuỗi (int(a) không đổi a)" },
+          { step: "7 / 2, 7 // 2, 7 % 2", val: "3.5, 3, 1", note: "/ luôn trả về float; // chia lấy nguyên; % chia lấy dư" }
+        ],
+        solutionHtml: `<p><strong>Output:</strong> <code>55 10 &lt;class 'str'&gt; 3.5 3 1</code></p><p class="mt-1"><code>input()</code> always returns a string (<code>'5'</code>), so <code>a * 2</code> repeats the string to give <code>'55'</code>, while <code>int(a) * 2</code> converts it to integer <code>5</code> first to compute <code>10</code>. Standard division <code>/</code> returns a <code>float</code> (<code>3.5</code>), <code>//</code> performs floor division (<code>3</code>), and <code>%</code> returns the remainder (<code>1</code>).</p>`
+      },
+
+      // --- TOPIC 2 ---
+      {
+        id: "q2_1", topic: "t2", codeNum: "Question 2.1", type: "trace",
+        title: "What is the output? Pay attention to s.strip(), negative indexing t[-7:], and t.find().",
+        code: `s = "  Python for Data Science  "\nt = s.strip()\nprint(t.upper(), t[0:6], t[-7:], t.find("Data"), t.split())\nprint(t.replace("a", "@", 1), "-".join(["a", "b", "c"]))`,
+        expectedOutput: "PYTHON FOR DATA SCIENCE Python Science 11 ['Python', 'for', 'Data', 'Science']\nPython for D@ta Science a-b-c",
+        altOutputs: ["PYTHON FOR DATA SCIENCE Python Science 11 ['Python', 'for', 'Data', 'Science'] Python for D@ta Science a-b-c"],
+        hints: [
+          "Bước 1 (Tư duy): s.strip() cắt sạch dấu cách ở 2 đầu trước nên t = 'Python for Data Science' (23 ký tự, kết thúc ngay chữ 'e').",
+          "Bước 2 (Khung sườn): t[-7:] đếm ngược từ 'e' (-1) tới 'S' (-7) -> 'Science'. 'Data' bắt đầu ở index 11. replace('a','@',1) chỉ thay 1 lần đầu.",
+          "Bước 3 (Đáp án & Bảng Trace đầy đủ bên dưới)"
+        ],
+        traceSteps: [
+          { step: "t = s.strip()", val: "'Python for Data Science'", note: "Xóa dấu cách thừa đầu và cuối" },
+          { step: "t.upper()", val: "'PYTHON FOR DATA SCIENCE'", note: "In hoa toàn bộ (không làm thay đổi t gốc)" },
+          { step: "t[0:6] & t[-7:]", val: "'Python' & 'Science'", note: "0..5 là 'Python'; từ -7 ('S') đến hết là 'Science'" },
+          { step: "t.find('Data')", val: "11", note: "P(0)y(1)t(2)h(3)o(4)n(5) (6)f(7)o(8)r(9) (10)D(11)" },
+          { step: "t.replace('a','@',1)", val: "'Python for D@ta Science'", note: "count=1 nên chỉ thay chữ 'a' đầu tiên" }
+        ],
+        solutionHtml: `<p><strong>Line 1:</strong> <code>PYTHON FOR DATA SCIENCE Python Science 11 ['Python', 'for', 'Data', 'Science']</code></p><p class="mt-1"><strong>Line 2:</strong> <code>Python for D@ta Science a-b-c</code></p>`
+      },
+      {
+        id: "q2_2", topic: "t2", codeNum: "Question 2.2", type: "write",
+        title: "Write a program to count how many times each character appears in 'google.com' and store the result in a dictionary.",
+        hints: [
+          "Bước 1 (Tư duy): Khởi tạo dictionary rỗng counts = {}, duyệt từng ký tự ch trong chuỗi và cập nhật số đếm.",
+          "Bước 2 (Khung sườn): for ch in s: counts[ch] = counts.get(ch, 0) + 1",
+          "Bước 3 (Code chuẩn bên dưới)"
+        ],
+        requiredKeywords: ["for", "get", "print"],
+        rubric: [
+          "Khởi tạo dictionary rỗng (ví dụ: counts = {}).",
+          "Duyệt qua từng ký tự trong chuỗi 'google.com' bằng vòng lặp for.",
+          "Cập nhật số đếm chính xác bằng counts.get(ch, 0) + 1 hoặc if ch in counts.",
+          "In ra kết quả và nêu ví dụ output {'g': 2, 'o': 3, 'l': 1, 'e': 1, '.': 1, 'c': 1, 'm': 1}."
+        ],
+        solutionHtml: `<pre class="bg-[#16192C] text-slate-100 p-3.5 rounded-xl font-mono text-xs overflow-x-auto"><code># Idea: Loop through each character and accumulate counts in a dictionary
+s = 'google.com'
+counts = {}
+for ch in s:
+    counts[ch] = counts.get(ch, 0) + 1
+
+print(counts)
+# Output: {'g': 2, 'o': 3, 'l': 1, 'e': 1, '.': 1, 'c': 1, 'm': 1}</code></pre>`
+      },
+      {
+        id: "q2_3", topic: "t2", codeNum: "Question 2.3", type: "write",
+        title: "Write a function that finds all starting positions of a substring/word in a string, using find(value, start).",
+        hints: [
+          "Bước 1 (Tư duy): Dùng vòng lặp while tìm từ vị trí start = 0. Mỗi lần tìm thấy tại pos != -1, lưu pos vào list và cập nhật start = pos + 1.",
+          "Bước 2 (Khung sườn): pos = text.find(word, start) -> while pos != -1: positions.append(pos); start = pos + 1; pos = text.find(word, start)",
+          "Bước 3 (Code chuẩn bên dưới)"
+        ],
+        requiredKeywords: ["def", "find", "while", "-1", "append", "return"],
+        rubric: [
+          "Định nghĩa hàm với def find_all_positions(text, word): và có danh sách lưu vị trí.",
+          "Sử dụng vòng lặp while kiểm tra điều kiện pos != -1.",
+          "Cập nhật vị trí bắt đầu tìm kiếm tiếp theo (start = pos + 1 hoặc pos + len(word)) để tránh lặp vô hạn.",
+          "Trả về list vị trí (return) và có ví dụ gọi hàm cụ thể."
+        ],
+        solutionHtml: `<pre class="bg-[#16192C] text-slate-100 p-3.5 rounded-xl font-mono text-xs overflow-x-auto"><code>def find_all_positions(text, word):
+    # Idea: Keep searching from index (last_pos + 1) until find() returns -1
+    positions = []
+    start = 0
+    while True:
+        pos = text.find(word, start)
+        if pos == -1:
+            break
+        positions.append(pos)
+        start = pos + 1
+    return positions
+
+# Example call:
+print(find_all_positions("banana", "na"))  # Output: [2, 4]</code></pre>`
+      },
+      {
+        id: "q2_4", topic: "t2", codeNum: "Question 2.4", type: "explain",
+        title: "Explain RegEx metacharacters (^ $ * + ? {} [] | ()) and special sequences (\\d \\w \\s). Write patterns with re.findall() for emails and 10-digit phone numbers. Compare re.search(), re.findall() and re.sub().",
+        hints: [
+          "Bước 1 (Tư duy): Chia bài làm 3 phần rõ ràng: (1) Giải thích ký hiệu, (2) 2 pattern email & SĐT 10 số bắt đầu bằng 0, (3) So sánh 3 hàm re.",
+          "Bước 2 (Khung sườn): Email: r'[\\w.]+@[\\w.]+' | Phone: r'\\b0\\d{9}\\b' | search (1st match object), findall (list all matches), sub (replace).",
+          "Bước 3 (Đáp án đầy đủ bên dưới)"
+        ],
+        requiredKeywords: ["findall", "search", "sub", "\\d", "\\w", "\\s"],
+        rubric: [
+          "Giải thích đúng ý nghĩa các metacharacters (^, $, *, +, ?, {}, [], |, ()) và \\d, \\w, \\s.",
+          "Viết đúng pattern email (r'[\\w.]+@[\\w.]+') và SĐT 10 số (r'\\b0\\d{9}\\b') dùng raw string r'...'.",
+          "So sánh rõ re.search() (trả về Match object đầu tiên hoặc None), re.findall() (trả về list tất cả chuỗi khớp), re.sub() (thay thế chuỗi khớp)."
+        ],
+        solutionHtml: `
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>Metacharacters:</strong> <code>^</code> starts with, <code>$</code> ends with, <code>*</code> 0 or more, <code>+</code> 1 or more, <code>?</code> 0 or 1, <code>{n}</code> exact count, <code>[]</code> char set, <code>|</code> or, <code>()</code> capture group.</li>
+            <li><strong>Special sequences:</strong> <code>\\d</code> digit, <code>\\w</code> word char (letter/digit/_), <code>\\s</code> whitespace.</li>
+            <li><strong>Patterns:</strong>
+              <br><code>emails = re.findall(r'[\\w.]+@[\\w.]+', text)</code>
+              <br><code>phones = re.findall(r'\\b0\\d{9}\\b', text)</code>
+            </li>
+            <li><strong>Comparison:</strong> <code>re.search()</code> returns the <em>first</em> Match object (extract with <code>.group()</code>); <code>re.findall()</code> returns a <em>list</em> of all matches; <code>re.sub()</code> <em>replaces</em> matches with a new string.</li>
+          </ul>`
+      },
+
+      // --- TOPIC 3 ---
+      {
+        id: "q3_1", topic: "t3", codeNum: "Question 3.1", type: "explain",
+        title: "Compare list, tuple, set and dictionary: syntax, ordered or not, mutable or not, duplicates allowed or not, how to access an item. Give one example for each.",
+        hints: [
+          "Bước 1 (Tư duy): Đây là câu so sánh -> BẮT BUỘC kẻ bảng (Table) theo đúng hướng dẫn chấm thi giấy!",
+          "Bước 2 (Khung sườn): 4 cột (List, Tuple, Set, Dict) x 5 hàng tiêu chí (Syntax, Ordered, Mutable, Duplicates, Access) + 1 ví dụ mỗi loại.",
+          "Bước 3 (Bảng so sánh chuẩn bên dưới)"
+        ],
+        requiredKeywords: ["list", "tuple", "set", "dictionary", "mutable", "immutable"],
+        rubric: [
+          "Trình bày dưới dạng bảng (Table) rõ ràng theo từng tiêu chí.",
+          "Đúng cú pháp (nhấn mạnh set rỗng phải dùng set(), vì {} là dict rỗng).",
+          "Đúng tính chất Ordered (List, Tuple, Dict(3.7+) có thứ tự; Set không thứ tự) và Mutable (Tuple bất biến; List, Set, Dict khả biến).",
+          "Đúng quy tắc trùng lặp (Set không trùng; Dict key không trùng) và cách truy cập."
+        ],
+        solutionHtml: `
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse border border-slate-300 dark:border-slate-600">
+              <thead>
+                <tr class="bg-slate-100 dark:bg-slate-800">
+                  <th class="border border-slate-300 dark:border-slate-600 p-2 text-left">Criterion</th>
+                  <th class="border border-slate-300 dark:border-slate-600 p-2">List</th>
+                  <th class="border border-slate-300 dark:border-slate-600 p-2">Tuple</th>
+                  <th class="border border-slate-300 dark:border-slate-600 p-2">Set</th>
+                  <th class="border border-slate-300 dark:border-slate-600 p-2">Dictionary</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="border border-slate-300 dark:border-slate-600 p-2 font-bold">Syntax</td><td class="border p-2 font-mono">[1, 2]</td><td class="border p-2 font-mono">(1, 2)</td><td class="border p-2 font-mono">{1, 2} / set()</td><td class="border p-2 font-mono">{'a': 1}</td></tr>
+                <tr><td class="border border-slate-300 dark:border-slate-600 p-2 font-bold">Ordered</td><td class="border p-2">Yes</td><td class="border p-2">Yes</td><td class="border p-2">No</td><td class="border p-2">Yes (insertion)</td></tr>
+                <tr><td class="border border-slate-300 dark:border-slate-600 p-2 font-bold">Mutable</td><td class="border p-2">Yes</td><td class="border p-2">No (Immutable)</td><td class="border p-2">Yes</td><td class="border p-2">Yes</td></tr>
+                <tr><td class="border border-slate-300 dark:border-slate-600 p-2 font-bold">Duplicates</td><td class="border p-2">Allowed</td><td class="border p-2">Allowed</td><td class="border p-2">Not allowed</td><td class="border p-2">Keys unique</td></tr>
+                <tr><td class="border border-slate-300 dark:border-slate-600 p-2 font-bold">Access</td><td class="border p-2 font-mono">lst[0]</td><td class="border p-2 font-mono">tup[0]</td><td class="border p-2">No indexing (loop)</td><td class="border p-2 font-mono">d['a'] / d.get('a')</td></tr>
+              </tbody>
+            </table>
+          </div>`
+      },
+      {
+        id: "q3_2", topic: "t3", codeNum: "Question 3.2", type: "explain",
+        title: "What is the difference between sort() and sorted()? Between remove(), pop() and del? Why does b = a not create a copy of a list? How do you copy a list correctly?",
+        hints: [
+          "Bước 1 (Tư duy): Phân biệt hàm sửa trực tiếp (in-place) vs hàm trả về đối tượng mới; phân biệt tham chiếu (label) vs bản sao độc lập.",
+          "Bước 2 (Khung sườn): sort() sửa gốc trả về None vs sorted() trả list mới. remove(val), pop(i) trả phần tử, del lst[i]. b = a chỉ gắn thêm nhãn. Copy: a[:] hoặc a.copy().",
+          "Bước 3 (Đáp án đầy đủ bên dưới)"
+        ],
+        requiredKeywords: ["sort", "sorted", "None", "remove", "pop", "del", "copy"],
+        rubric: [
+          "Nêu rõ sort() sắp xếp tại chỗ (in-place) và trả về None; sorted() trả về một list mới và giữ nguyên list gốc.",
+          "Phân biệt remove(value) (xóa theo giá trị đầu tiên), pop(i) (xóa theo index và trả về phần tử), del lst[i] (xóa theo index, không trả về).",
+          "Giải thích b = a chỉ tạo thêm một label trỏ tới cùng list trong bộ nhớ; cách copy đúng là a[:] hoặc a.copy()."
+        ],
+        solutionHtml: `
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong><code>sort()</code> vs <code>sorted()</code>:</strong> <code>lst.sort()</code> modifies the original list in-place and returns <code>None</code>. <code>sorted(lst)</code> leaves the original list unchanged and returns a new sorted list.</li>
+            <li><strong><code>remove()</code> vs <code>pop()</code> vs <code>del</code>:</strong> <code>remove(val)</code> deletes the first matching <em>value</em>; <code>pop(i)</code> deletes by <em>index</em> (default last) and <em>returns</em> the removed item; <code>del lst[i]</code> deletes by index/slice without returning anything.</li>
+            <li><strong>Copying a list:</strong> <code>b = a</code> only creates a second label pointing to the exact same list object. To make an independent copy, use <code>b = a[:]</code> or <code>b = a.copy()</code>.</li>
+          </ul>`
+      },
+      {
+        id: "q3_3", topic: "t3", codeNum: "Question 3.3", type: "trace",
+        title: "What is the output? Trace nums step-by-step.",
+        code: `nums = [3, 1, 4, 1, 5]\nnums.remove(1)\nnums.append(nums.pop(0))\nprint(nums, nums[-1], nums[1:3])`,
+        expectedOutput: "[4, 1, 5, 3] 3 [1, 5]",
+        altOutputs: ["[4, 1, 5, 3] 3 [1, 5]"],
+        hints: [
+          "Bước 1 (Tư duy): remove(1) chỉ xóa số 1 ĐẦU TIÊN (ở index 1), không xóa hết mọi số 1!",
+          "Bước 2 (Khung sườn): Sau remove(1) -> [3, 4, 1, 5]. pop(0) lấy ra 3 -> còn [4, 1, 5], append(3) -> [4, 1, 5, 3].",
+          "Bước 3 (Đáp án & Bảng Trace đầy đủ bên dưới)"
+        ],
+        traceSteps: [
+          { step: "nums.remove(1)", val: "[3, 4, 1, 5]", note: "Chỉ xóa số 1 đầu tiên tìm thấy" },
+          { step: "nums.pop(0)", val: "3 (nums còn [4, 1, 5])", note: "Lấy và xóa phần tử tại index 0" },
+          { step: "nums.append(3)", val: "[4, 1, 5, 3]", note: "Thêm 3 vào cuối danh sách" },
+          { step: "nums[-1] & nums[1:3]", val: "3 & [1, 5]", note: "Phần tử cuối là 3; slice index 1 đến 2 là [1, 5]" }
+        ],
+        solutionHtml: `<p><strong>Output:</strong> <code>[4, 1, 5, 3] 3 [1, 5]</code></p>`
+      },
+      {
+        id: "q3_4", topic: "t3", codeNum: "Question 3.4", type: "write",
+        title: "Use list comprehension to create: (1) a list of odd numbers from 1 to 19, and (2) a list of the squares of numbers from 1 to 30 that can be divided by 3.",
+        hints: [
+          "Bước 1 (Tư duy): Cú pháp list comprehension có lọc điều kiện: [biểu_thức for x in range(...) if điều_kiện]. Chú ý range(start, stop) bỏ qua stop.",
+          "Bước 2 (Khung sườn): odds = [x for x in range(1, 20) if x % 2 != 0] | sq_div3 = [x**2 for x in range(1, 31) if x % 3 == 0]",
+          "Bước 3 (Code chuẩn bên dưới)"
+        ],
+        requiredKeywords: ["for", "range", "if", "%"],
+        rubric: [
+          "Viết đúng cú pháp list comprehension cho số lẻ từ 1 đến 19 (dùng range(1, 20, 2) hoặc điều kiện x % 2 == 1).",
+          "Viết đúng cú pháp list comprehension cho bình phương số chia hết cho 3 từ 1 đến 30: [x**2 for x in range(1, 31) if x % 3 == 0].",
+          "Đảm bảo cận trên của range() là 20 và 31 để bao gồm cả 19 và 30."
+        ],
+        solutionHtml: `<pre class="bg-[#16192C] text-slate-100 p-3.5 rounded-xl font-mono text-xs overflow-x-auto"><code># 1. Odd numbers from 1 to 19
+odds = [x for x in range(1, 20) if x % 2 != 0]
+# Result: [1, 3, 5, 7, 9, 11, 13, 15, 17, 19]
+
+# 2. Squares of numbers from 1 to 30 divisible by 3
+squares_div3 = [x**2 for x in range(1, 31) if x % 3 == 0]
+# Result: [9, 36, 81, 144, 225, 324, 441, 576, 729, 900]</code></pre>`
+      },
+      {
+        id: "q3_5", topic: "t3", codeNum: "Question 3.5", type: "write",
+        title: "Given a list of student dicts [{'name': 'An', 'score': 8.5}, ...], print the name of the student with the highest score, the class average, and create a dict {name: 'Pass'/'Fail'} (pass mark >= 5.0).",
+        hints: [
+          "Bước 1 (Tư duy): Duyệt qua list students: dùng biến best_student để theo dõi điểm cao nhất, biến total cộng dồn điểm để tính trung bình, và dictionary status để lưu 'Pass'/'Fail'.",
+          "Bước 2 (Khung sườn): for st in students: cập nhật best_student; total += st['score']; status[st['name']] = 'Pass' if st['score'] >= 5.0 else 'Fail'",
+          "Bước 3 (Code chuẩn bên dưới)"
+        ],
+        requiredKeywords: ["for", "score", "name", "Pass", "Fail"],
+        rubric: [
+          "Xử lý được trường hợp list rỗng (if not students:) để tránh lỗi chia cho 0.",
+          "Tìm đúng tên sinh viên có điểm cao nhất.",
+          "Tính đúng điểm trung bình cả lớp (total / len(students)).",
+          "Tạo đúng dictionary mới dạng {name: 'Pass' / 'Fail'} với mốc >= 5.0."
+        ],
+        solutionHtml: `<pre class="bg-[#16192C] text-slate-100 p-3.5 rounded-xl font-mono text-xs overflow-x-auto"><code>students = [{'name': 'An', 'score': 8.5}, {'name': 'Binh', 'score': 4.5}, {'name': 'Chi', 'score': 7.0}]
+
+if students:
+    best = students[0]
+    total = 0
+    results = {}
+    for st in students:
+        if st['score'] > best['score']:
+            best = st
+        total += st['score']
+        results[st['name']] = 'Pass' if st['score'] >= 5.0 else 'Fail'
+
+    print("Top student:", best['name'])
+    print("Average:", total / len(students))
+    print("Status:", results)</code></pre>`
+      },
+      {
+        id: "q3_6", topic: "t3", codeNum: "Question 3.6", type: "write",
+        title: "Given message = 'Beautiful is better than ugly. Simple is better than complex.', use a set to count the number of different letters and different words (ignore case and punctuation).",
+        hints: [
+          "Bước 1 (Tư duy): Chuyển chuỗi về chữ thường (.lower()), loại bỏ dấu chấm (hoặc chỉ giữ ký tự chữ cái .isalpha()) rồi đưa vào set() để tự động lọc trùng.",
+          "Bước 2 (Khung sườn): clean = message.lower().replace('.', '') -> letters = set(ch for ch in clean if ch.isalpha()) -> words = set(clean.split())",
+          "Bước 3 (Code chuẩn bên dưới)"
+        ],
+        requiredKeywords: ["lower", "set", "split", "len"],
+        rubric: [
+          "Đưa toàn bộ chuỗi về chữ thường bằng .lower() để không phân biệt hoa/thường.",
+          "Loại bỏ dấu câu (như dấu chấm '.') trước khi tách từ.",
+          "Dùng set() và hàm len() để đếm số chữ cái khác nhau (chỉ tính chữ cái, bỏ dấu cách) và số từ khác nhau."
+        ],
+        solutionHtml: `<pre class="bg-[#16192C] text-slate-100 p-3.5 rounded-xl font-mono text-xs overflow-x-auto"><code>message = "Beautiful is better than ugly. Simple is better than complex."
+clean = message.lower().replace(".", "")
+
+unique_letters = set(ch for ch in clean if ch.isalpha())
+unique_words = set(clean.split())
+
+print("Unique letters:", len(unique_letters))
+print("Unique words:", len(unique_words))</code></pre>`
+      },
+
+      // --- TOPIC 4 ---
+      {
+        id: "q4_1", topic: "t4", codeNum: "Question 4.1", type: "trace",
+        title: "What is the output? When does the else block of a for loop run?",
+        code: `for n in [2, 4, 7, 8]:\n    if n % 2 != 0:\n        print("Found odd:", n)\n        break\nelse:\n    print("All even")`,
+        expectedOutput: "Found odd: 7",
+        altOutputs: ["Found odd: 7"],
+        hints: [
+          "Bước 1 (Tư duy): Khối else gắn với vòng lặp for CHỈ chạy khi vòng lặp chạy hết danh sách mà KHÔNG bị ngắt bởi lệnh break.",
+          "Bước 2 (Khung sườn): n=2 (chẵn), n=4 (chẵn), n=7 (lẻ -> in 'Found odd: 7' và gặp break thoát ngay -> bỏ qua else).",
+          "Bước 3 (Đáp án & Giải thích đầy đủ bên dưới)"
+        ],
+        traceSteps: [
+          { step: "n = 2", val: "2 % 2 == 0 (False)", note: "Tiếp tục vòng lặp" },
+          { step: "n = 4", val: "4 % 2 == 0 (False)", note: "Tiếp tục vòng lặp" },
+          { step: "n = 7", val: "7 % 2 != 0 (True)", note: "In 'Found odd: 7' và chạy break thoát hẳn vòng lặp" },
+          { step: "else block", val: "Skipped", note: "Vì vòng lặp bị ngắt giữa chừng bởi break" }
+        ],
+        solutionHtml: `<p><strong>Output:</strong> <code>Found odd: 7</code></p><p class="mt-1">The <code>else</code> block of a <code>for</code> loop runs <strong>only when the loop finishes all iterations normally without encountering a <code>break</code> statement</strong>. Here, <code>n = 7</code> triggers <code>break</code>, so <code>"All even"</code> is not printed.</p>`
+      },
+      {
+        id: "q4_2", topic: "t4", codeNum: "Question 4.2", type: "explain",
+        title: "What is the difference between break and continue? What is an infinite loop? Give an example and explain how to avoid it. When should you use for vs while?",
+        hints: [
+          "Bước 1 (Tư duy): break = dừng hẳn vòng lặp; continue = chỉ bỏ qua phần còn lại của lượt hiện tại để nhảy sang lượt kế tiếp.",
+          "Bước 2 (Khung sườn): Infinite loop xảy ra khi điều kiện while luôn True (ví dụ quên tăng biến đếm). Dùng for khi biết trước số lần lặp/duyệt collection; dùng while khi lặp theo điều kiện chưa biết trước số lần.",
+          "Bước 3 (Đáp án đầy đủ bên dưới)"
+        ],
+        requiredKeywords: ["break", "continue", "while", "for"],
+        rubric: [
+          "Phân biệt chính xác break (thoát khỏi vòng lặp ngay lập tức) và continue (bỏ qua lượt hiện tại, chuyển sang lượt tiếp theo).",
+          "Định nghĩa đúng vòng lặp vô hạn (infinite loop), cho ví dụ cụ thể và cách tránh (cập nhật biến điều kiện hoặc dùng break).",
+          "Nêu rõ khi nào dùng for (duyệt iterable / biết trước số vòng) và khi nào dùng while (lặp tới khi điều kiện thay đổi / nhập liệu từ người dùng)."
+        ],
+        solutionHtml: `
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong><code>break</code> vs <code>continue</code>:</strong> <code>break</code> terminates the entire loop immediately; <code>continue</code> skips the remaining statements in the current iteration and jumps to the next iteration.</li>
+            <li><strong>Infinite loop:</strong> A loop whose condition never becomes <code>False</code> (e.g., <code>x = 1; while x &gt; 0: print(x)</code>). Avoid it by updating loop variables inside the body or including a reachable <code>break</code> condition.</li>
+            <li><strong><code>for</code> vs <code>while</code>:</strong> Use <code>for</code> when iterating over a known sequence/iterable (list, range, string); use <code>while</code> when repeating until a dynamic condition is met (e.g., user input validation).</li>
+          </ul>`
+      },
+      {
+        id: "q4_3", topic: "t4", codeNum: "Question 4.3", type: "write",
+        title: "Use a while loop to let the user enter scores until they type 'q'. Skip non-numeric inputs (try / except ValueError). Print the average score and grade (Excellent >= 8, Good >= 6.5, Average >= 5, Weak < 5).",
+        hints: [
+          "Bước 1 (Tư duy): Dùng vòng lặp while True: nhận input(), kiểm tra == 'q' thì break. Dùng try/except ValueError để chuyển sang float(raw), lỗi thì continue.",
+          "Bước 2 (Khung sườn): Sau vòng lặp kiểm tra if scores: tính avg = sum(scores)/len(scores) và dùng chuỗi if-elif-else phân loại học lực.",
+          "Bước 3 (Code chuẩn bên dưới)"
+        ],
+        requiredKeywords: ["while", "input", "break", "try", "ValueError", "elif"],
+        rubric: [
+          "Dùng vòng lặp while đọc input() liên tục và dừng khi nhập 'q'.",
+          "Dùng khối try / except ValueError kết hợp continue để bỏ qua dữ liệu không phải số.",
+          "Kiểm tra danh sách điểm rỗng trước khi chia tính trung bình.",
+          "Dùng chuỗi if - elif - else đúng thứ tự ngưỡng điểm (8, 6.5, 5)."
+        ],
+        solutionHtml: `<pre class="bg-[#16192C] text-slate-100 p-3.5 rounded-xl font-mono text-xs overflow-x-auto"><code>scores = []
+while True:
+    raw = input("Enter score (or 'q' to quit): ")
+    if raw.lower() == 'q':
+        break
+    try:
+        scores.append(float(raw))
+    except ValueError:
+        print("Invalid number, skipped.")
+        continue
+
+if scores:
+    avg = sum(scores) / len(scores)
+    if avg >= 8: grade = "Excellent"
+    elif avg >= 6.5: grade = "Good"
+    elif avg >= 5: grade = "Average"
+    else: grade = "Weak"
+    print(f"Average: {avg:.2f} - Grade: {grade}")</code></pre>`
+      },
+      {
+        id: "q4_4", topic: "t4", codeNum: "Question 4.4", type: "write",
+        title: "Given unconfirmed = ['alice', 'brian', 'candace'], use a while loop to move each person to a list confirmed, one by one, and print them.",
+        hints: [
+          "Bước 1 (Tư duy): Vòng lặp chạy chừng nào list unconfirmed còn phần tử (while unconfirmed:). Dùng pop() lấy ra và append() đẩy sang confirmed.",
+          "Bước 2 (Khung sườn): while unconfirmed: user = unconfirmed.pop(0); confirmed.append(user)",
+          "Bước 3 (Code chuẩn bên dưới)"
+        ],
+        requiredKeywords: ["while", "pop", "append", "print"],
+        rubric: [
+          "Dùng điều kiện vòng lặp while unconfirmed:.",
+          "Kết hợp pop() và append() để di chuyển từng phần tử từ unconfirmed sang confirmed.",
+          "In danh sách confirmed sau khi hoàn tất."
+        ],
+        solutionHtml: `<pre class="bg-[#16192C] text-slate-100 p-3.5 rounded-xl font-mono text-xs overflow-x-auto"><code>unconfirmed = ['alice', 'brian', 'candace']
+confirmed = []
+
+while unconfirmed:
+    current_user = unconfirmed.pop(0)
+    print("Verifying:", current_user)
+    confirmed.append(current_user)
+
+print("Confirmed users:", confirmed)</code></pre>`
+      },
+
+      // --- TOPIC 5 ---
+      {
+        id: "q5_1", topic: "t5", codeNum: "Question 5.1", type: "explain",
+        title: "Explain the difference between parameter and argument, and between positional, keyword, and default arguments. What is the correct order of parameters? What data types do *args and **kwargs create?",
+        hints: [
+          "Bước 1 (Tư duy): Parameter = biến trong định nghĩa hàm (def); Argument = giá trị thực tế truyền vào khi gọi hàm.",
+          "Bước 2 (Khung sườn): Thứ tự chuẩn: normal -> *args -> default parameters -> **kwargs. *args tạo tuple, **kwargs tạo dictionary.",
+          "Bước 3 (Đáp án đầy đủ bên dưới)"
+        ],
+        requiredKeywords: ["parameter", "argument", "tuple", "dictionary", "*args", "**kwargs"],
+        rubric: [
+          "Phân biệt rõ parameter (biến hình thức khi định nghĩa hàm) và argument (giá trị thực tế khi gọi hàm).",
+          "Giải thích được positional, keyword (name=val) và default arguments.",
+          "Viết đúng thứ tự: normal parameters -> *args -> parameters with default values -> **kwargs.",
+          "Nêu chính xác kiểu dữ liệu: *args là tuple, **kwargs là dictionary (dict)."
+        ],
+        solutionHtml: `
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>Parameter vs Argument:</strong> A <em>parameter</em> is the variable listed inside the function definition; an <em>argument</em> is the actual value passed when calling the function.</li>
+            <li><strong>Passing styles:</strong> <em>Positional</em> arguments match by order; <em>keyword</em> arguments match by parameter name (<code>age=20</code>); <em>default</em> values provide fallback values when omitted.</li>
+            <li><strong>Parameter order:</strong> <code>normal parameters</code> &rarr; <code>*args</code> &rarr; <code>parameters with default values</code> &rarr; <code>**kwargs</code>.</li>
+            <li><strong>Data types:</strong> <code>*args</code> collects extra positional arguments into a <strong>tuple</strong>; <code>**kwargs</code> collects extra keyword arguments into a <strong>dictionary</strong>.</li>
+          </ul>`
+      },
+      {
+        id: "q5_2", topic: "t5", codeNum: "Question 5.2", type: "trace",
+        title: "What is the output? Explain the mutable default argument trap!",
+        code: `def add_item(item, items=[]):\n    items.append(item)\n    return items\n\ndef make_pizza(size, *toppings, **info):\n    print(size, toppings, info)\n\nprint(add_item(1))\nprint(add_item(2))\nmake_pizza(12, 'cheese', 'ham', crust='thin')`,
+        expectedOutput: "[1]\n[1, 2]\n12 ('cheese', 'ham') {'crust': 'thin'}",
+        altOutputs: ["[1] [1, 2] 12 ('cheese', 'ham') {'crust': 'thin'}"],
+        hints: [
+          "Bước 1 (Tư duy): Giá trị mặc định items=[] chỉ được tạo DUY NHẤT 1 LẦN lúc định nghĩa hàm (def), nên các lần gọi sau dùng chung list đó!",
+          "Bước 2 (Khung sườn): Lần 1: [1]. Lần 2: [1, 2]. make_pizza: size=12, toppings=('cheese', 'ham') (tuple), info={'crust': 'thin'} (dict).",
+          "Bước 3 (Đáp án & Bảng Trace đầy đủ bên dưới)"
+        ],
+        traceSteps: [
+          { step: "add_item(1)", val: "[1]", note: "Khởi tạo list mặc định [] và thêm 1" },
+          { step: "add_item(2)", val: "[1, 2]", note: "Dùng lại chính list mặc định ở lần 1 nên thành [1, 2]!" },
+          { step: "make_pizza(...)", val: "12 ('cheese', 'ham') {'crust': 'thin'}", note: "*toppings là tuple, **info là dict" }
+        ],
+        solutionHtml: `<p><strong>Output:</strong><br><code>[1]</code><br><code>[1, 2]</code><br><code>12 ('cheese', 'ham') {'crust': 'thin'}</code></p><p class="mt-1">Default mutable arguments (<code>items=[]</code>) are evaluated only once when the function is defined, so subsequent calls mutate the same list.</p>`
+      },
+      {
+        id: "q5_3", topic: "t5", codeNum: "Question 5.3", type: "write",
+        title: "Explain lambda, map(), filter(), reduce() and yield vs return. Use them on [1, 2, 3, 4, 5, 6] to: square each number, keep only even numbers, and compute the product of all numbers.",
+        hints: [
+          "Bước 1 (Tư duy): Nhớ bọc list(...) quanh map() và filter() để in kết quả; import reduce từ functools.",
+          "Bước 2 (Khung sườn): list(map(lambda x: x**2, nums)), list(filter(lambda x: x%2==0, nums)), reduce(lambda a,b: a*b, nums).",
+          "Bước 3 (Đáp án & Code chuẩn bên dưới)"
+        ],
+        requiredKeywords: ["lambda", "map", "filter", "reduce", "functools", "yield"],
+        rubric: [
+          "Giải thích đúng lambda (hàm ẩn danh 1 dòng), map(), filter(), reduce() và sự khác biệt giữa yield (generator giữ trạng thái) vs return (kết thúc hàm).",
+          "Viết đúng code bình phương với map(), lọc số chẵn với filter(), và tính tích với functools.reduce()."
+        ],
+        solutionHtml: `<pre class="bg-[#16192C] text-slate-100 p-3.5 rounded-xl font-mono text-xs overflow-x-auto"><code>from functools import reduce
+nums = [1, 2, 3, 4, 5, 6]
+
+squares = list(map(lambda x: x**2, nums))          # [1, 4, 9, 16, 25, 36]
+evens = list(filter(lambda x: x % 2 == 0, nums))   # [2, 4, 6]
+product = reduce(lambda a, b: a * b, nums)         # 720
+# yield pauses a generator and saves state; return exits the function immediately.</code></pre>`
+      },
+      {
+        id: "q5_4", topic: "t5", codeNum: "Question 5.4", type: "write",
+        title: "Write a function filter_primes(*args) that takes n positive integers and returns a list of the prime numbers.",
+        hints: [
+          "Bước 1 (Tư duy): Số nguyên tố là số nguyên > 1 và chỉ chia hết cho 1 và chính nó (kiểm tra ước từ 2 đến căn bậc hai của n).",
+          "Bước 2 (Khung sườn): def filter_primes(*args): duyệt từng x trong args, kiểm tra x >= 2 và không có ước trong range(2, int(x**0.5)+1).",
+          "Bước 3 (Code chuẩn bên dưới)"
+        ],
+        requiredKeywords: ["def", "*args", "for", "return"],
+        rubric: [
+          "Khai báo đúng tham số *args trong def filter_primes(*args):.",
+          "Loại bỏ chính xác số 1 (1 không phải số nguyên tố).",
+          "Kiểm tra ước số hiệu quả và trả về list các số nguyên tố."
+        ],
+        solutionHtml: `<pre class="bg-[#16192C] text-slate-100 p-3.5 rounded-xl font-mono text-xs overflow-x-auto"><code>def is_prime(n):
+    if n < 2:
+        return False
+    for i in range(2, int(n ** 0.5) + 1):
+        if n % i == 0:
+            return False
+    return True
+
+def filter_primes(*args):
+    return [x for x in args if is_prime(x)]
+
+print(filter_primes(1, 2, 3, 4, 5, 9, 11))  # Output: [2, 3, 5, 11]</code></pre>`
+      },
+      {
+        id: "q5_5", topic: "t5", codeNum: "Question 5.5", type: "write",
+        title: "Write calculator.py with add, subtract, multiply, divide (handle division by zero). Show 3 ways to import and call it, and explain why we should avoid from calculator import *.",
+        hints: [
+          "Bước 1 (Tư duy): 3 cách import: (1) import calculator, (2) import calculator as calc, (3) from calculator import add, divide.",
+          "Bước 2 (Khung sườn): Tránh import * vì dễ gây xung đột tên hàm/biến (namespace pollution) và làm code khó đọc nguồn gốc hàm.",
+          "Bước 3 (Code chuẩn bên dưới)"
+        ],
+        requiredKeywords: ["def", "import", "from", "as"],
+        rubric: [
+          "Viết đủ 4 hàm trong calculator.py và xử lý chia cho 0 trong hàm divide.",
+          "Trình bày đủ 3 cách import khác nhau và cách gọi hàm tương ứng.",
+          "Giải thích được lý do tránh from calculator import * (xung đột tên biến/hàm, khó truy vết nguồn gốc)."
+        ],
+        solutionHtml: `<pre class="bg-[#16192C] text-slate-100 p-3.5 rounded-xl font-mono text-xs overflow-x-auto"><code># --- File: calculator.py ---
+def add(a, b): return a + b
+def sub(a, b): return a - b
+def mul(a, b): return a * b
+def div(a, b):
+    if b == 0: return "Error: Division by zero"
+    return a / b
+
+# --- 3 ways to import ---
+# 1. import calculator -> calculator.add(3, 4)
+# 2. import calculator as calc -> calc.sub(10, 2)
+# 3. from calculator import mul, div -> div(10, 0)
+# Avoid 'from calculator import *' because it pollutes the namespace and can overwrite existing names.</code></pre>`
+      },
+
+      // --- TOPIC 6 ---
+      {
+        id: "q6_1", topic: "t6", codeNum: "Question 6.1", type: "explain",
+        title: "Explain class, object/instance, attribute, method, __init__ and self. Give an example: class Dog with name, age and methods sit() and roll_over().",
+        hints: [
+          "Bước 1 (Tư duy): Class là bản thiết kế (template); Object là thực thể cụ thể tạo từ class; __init__ là constructor chạy tự động; self trỏ tới chính object đó.",
+          "Bước 2 (Khung sườn): class Dog: def __init__(self, name, age): self.name = name; self.age = age; def sit(self): ...; def roll_over(self): ...",
+          "Bước 3 (Đáp án & Code mẫu bên dưới)"
+        ],
+        requiredKeywords: ["class", "__init__", "self", "def"],
+        rubric: [
+          "Định nghĩa chính xác 6 khái niệm: class, object/instance, attribute, method, __init__ và self.",
+          "Viết đúng cú pháp class Dog có __init__(self, name, age) và 2 phương thức sit(self), roll_over(self).",
+          "Có khởi tạo ít nhất 1 đối tượng Dog và gọi phương thức bằng dấu chấm (dot notation)."
+        ],
+        solutionHtml: `<pre class="bg-[#16192C] text-slate-100 p-3.5 rounded-xl font-mono text-xs overflow-x-auto"><code># Class = template; Object = instance; Attribute = data; Method = function in class
+# __init__ = constructor; self = reference to current instance
+class Dog:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+    def sit(self):
+        print(f"{self.name} is now sitting.")
+    def roll_over(self):
+        print(f"{self.name} rolled over!")
+
+d = Dog("Buddy", 3)
+d.sit()</code></pre>`
+      },
+      {
+        id: "q6_2", topic: "t6", codeNum: "Question 6.2", type: "trace",
+        title: "What is the output? Trace inheritance, super().__init__(), and method overriding.",
+        code: `class Car:\n    def __init__(self, make, year):\n        self.make = make\n        self.year = year\n        self.odometer = 0\n    def drive(self, km):\n        if km > 0:\n            self.odometer += km\n    def describe(self):\n        return f"{self.year} {self.make}: {self.odometer} km"\n\nclass ElectricCar(Car):\n    def __init__(self, make, year, battery=75):\n        super().__init__(make, year)\n        self.battery = battery\n    def describe(self):\n        return super().describe() + f", battery {self.battery} kWh"\n\nc = ElectricCar("Tesla", 2024)\nc.drive(100)\nc.drive(-20)\nprint(c.describe())\nprint(isinstance(c, Car))`,
+        expectedOutput: "2024 Tesla: 100 km, battery 75 kWh\nTrue",
+        altOutputs: ["2024 Tesla: 100 km, battery 75 kWh True"],
+        hints: [
+          "Bước 1 (Tư duy): c.drive(-20) bị bỏ qua vì điều kiện if km > 0: không thỏa mãn. ElectricCar kế thừa Car nên isinstance(c, Car) là True.",
+          "Bước 2 (Khung sườn): Line 1: '2024 Tesla: 100 km, battery 75 kWh' | Line 2: True.",
+          "Bước 3 (Đáp án & Bảng Trace đầy đủ bên dưới)"
+        ],
+        traceSteps: [
+          { step: "c = ElectricCar('Tesla', 2024)", val: "odometer=0, battery=75", note: "super().__init__ khởi tạo make, year, odometer" },
+          { step: "c.drive(100)", val: "odometer = 100", note: "100 > 0 nên cộng thêm 100" },
+          { step: "c.drive(-20)", val: "odometer = 100", note: "-20 <= 0 nên bị bỏ qua" },
+          { step: "c.describe() & isinstance", val: "...battery 75 kWh & True", note: "Gọi describe() lớp cha rồi nối chuỗi; c là con của Car" }
+        ],
+        solutionHtml: `<p><strong>Output:</strong><br><code>2024 Tesla: 100 km, battery 75 kWh</code><br><code>True</code></p>`
+      },
+      {
+        id: "q6_3", topic: "t6", codeNum: "Question 6.3", type: "write",
+        title: "Write a class BankAccount with owner and balance (default 0), and methods deposit(amount), withdraw(amount) (validate invalid/insufficient balance) and show_balance().",
+        hints: [
+          "Bước 1 (Tư duy): Dùng tham số mặc định balance=0 trong __init__. Kiểm tra amount > 0 khi nạp/rút và amount <= self.balance khi rút.",
+          "Bước 2 (Khung sườn): class BankAccount: def __init__(self, owner, balance=0): ... def deposit(self, amount): ... def withdraw(self, amount): ...",
+          "Bước 3 (Code chuẩn bên dưới)"
+        ],
+        requiredKeywords: ["class", "__init__", "self", "deposit", "withdraw"],
+        rubric: [
+          "Khai báo đúng __init__(self, owner, balance=0).",
+          "Kiểm tra amount > 0 trong deposit và withdraw.",
+          "Kiểm tra số dư đủ (amount <= self.balance) trước khi trừ tiền.",
+          "Tạo 2 tài khoản và thực hiện giao dịch mẫu."
+        ],
+        solutionHtml: `<pre class="bg-[#16192C] text-slate-100 p-3.5 rounded-xl font-mono text-xs overflow-x-auto"><code>class BankAccount:
+    def __init__(self, owner, balance=0):
+        self.owner = owner
+        self.balance = balance
+    def deposit(self, amount):
+        if amount > 0: self.balance += amount
+        else: print("Invalid deposit amount")
+    def withdraw(self, amount):
+        if amount <= 0: print("Invalid amount")
+        elif amount > self.balance: print("Insufficient funds")
+        else: self.balance -= amount
+    def show_balance(self):
+        print(f"{self.owner}: {self.balance}")
+
+a1, a2 = BankAccount("An", 100), BankAccount("Binh")
+a1.withdraw(30); a2.deposit(50)
+a1.show_balance(); a2.show_balance()</code></pre>`
+      },
+      {
+        id: "q6_4", topic: "t6", codeNum: "Question 6.4", type: "write",
+        title: "Write a class Stack with methods push, pop, peek, is_empty and size. Explain the difference between Stack (LIFO) and Queue (FIFO).",
+        hints: [
+          "Bước 1 (Tư duy): Dùng một Python list self.items = [] bên trong __init__. LIFO = Last-In First-Out; FIFO = First-In First-Out.",
+          "Bước 2 (Khung sườn): push -> append(item); pop -> pop() (nếu không rỗng); peek -> self.items[-1]; is_empty -> len(self.items) == 0.",
+          "Bước 3 (Code chuẩn bên dưới)"
+        ],
+        requiredKeywords: ["class", "push", "pop", "peek", "LIFO", "FIFO"],
+        rubric: [
+          "Cài đặt đủ 5 phương thức push, pop, peek, is_empty, size.",
+          "Xử lý an toàn khi pop() hoặc peek() trên Stack rỗng.",
+          "Giải thích rõ Stack (LIFO - vào sau ra trước) và Queue (FIFO - vào trước ra trước)."
+        ],
+        solutionHtml: `<pre class="bg-[#16192C] text-slate-100 p-3.5 rounded-xl font-mono text-xs overflow-x-auto"><code>class Stack:
+    def __init__(self): self.items = []
+    def push(self, item): self.items.append(item)
+    def pop(self): return self.items.pop() if not self.is_empty() else None
+    def peek(self): return self.items[-1] if not self.is_empty() else None
+    def is_empty(self): return len(self.items) == 0
+    def size(self): return len(self.items)
+
+# Stack = LIFO (Last-In, First-Out); Queue = FIFO (First-In, First-Out).</code></pre>`
+      },
+      {
+        id: "q6_5", topic: "t6", codeNum: "Question 6.5", type: "write",
+        title: "Explain inheritance, super().__init__() and method overriding. Write class User and child class Admin with extra attribute privileges and method show_privileges().",
+        hints: [
+          "Bước 1 (Tư duy): Inheritance cho phép lớp con tái sử dụng thuộc tính/phương thức lớp cha; super().__init__() gọi constructor lớp cha; overriding là viết đè phương thức cùng tên ở lớp con.",
+          "Bước 2 (Khung sườn): class Admin(User): def __init__(self, first_name, last_name, privileges): super().__init__(first_name, last_name); self.privileges = privileges",
+          "Bước 3 (Code chuẩn bên dưới)"
+        ],
+        requiredKeywords: ["class", "User", "Admin", "super", "__init__"],
+        rubric: [
+          "Giải thích đúng 3 khái niệm: inheritance, super().__init__() và method overriding.",
+          "Viết đúng lớp cha User với describe_user() và greet_user().",
+          "Viết đúng lớp con Admin(User) gọi super().__init__() và có show_privileges()."
+        ],
+        solutionHtml: `<pre class="bg-[#16192C] text-slate-100 p-3.5 rounded-xl font-mono text-xs overflow-x-auto"><code>class User:
+    def __init__(self, first_name, last_name):
+        self.first_name = first_name
+        self.last_name = last_name
+    def describe_user(self): print(f"User: {self.first_name} {self.last_name}")
+    def greet_user(self): print(f"Hello, {self.first_name}!")
+
+class Admin(User):
+    def __init__(self, first_name, last_name, privileges):
+        super().__init__(first_name, last_name)
+        self.privileges = privileges
+    def show_privileges(self):
+        print("Privileges:", ", ".join(self.privileges))</code></pre>`
+      },
+      {
+        id: "q6_6", topic: "t6", codeNum: "Question 6.6", type: "write",
+        title: "Create class Battery (battery_size, describe_battery(), get_range()) and use it as an attribute of ElectricCar. Add upgrade_battery() to set size to 100 if smaller.",
+        hints: [
+          "Bước 1 (Tư duy): Đây là kỹ thuật Composition (Instances as attributes): bên trong ElectricCar.__init__, gán self.battery = Battery().",
+          "Bước 2 (Khung sườn): Gọi phương thức qua chuỗi dấu chấm: my_ev.battery.describe_battery() và my_ev.battery.upgrade_battery().",
+          "Bước 3 (Code chuẩn bên dưới)"
+        ],
+        requiredKeywords: ["class", "Battery", "ElectricCar", "upgrade_battery"],
+        rubric: [
+          "Tạo lớp Battery độc lập với battery_size=75, describe_battery(), get_range() và upgrade_battery().",
+          "Khởi tạo self.battery = Battery() bên trong ElectricCar.__init__.",
+          "Minh họa gọi hàm trước và sau khi nâng cấp pin."
+        ],
+        solutionHtml: `<pre class="bg-[#16192C] text-slate-100 p-3.5 rounded-xl font-mono text-xs overflow-x-auto"><code>class Battery:
+    def __init__(self, battery_size=75): self.battery_size = battery_size
+    def describe_battery(self): print(f"Battery: {self.battery_size}-kWh")
+    def get_range(self): print("Range:", 260 if self.battery_size == 75 else 315, "miles")
+    def upgrade_battery(self):
+        if self.battery_size < 100: self.battery_size = 100
+
+class ElectricCar:
+    def __init__(self, make, year):
+        self.make, self.year = make, year
+        self.battery = Battery()
+
+ev = ElectricCar("Tesla", 2025)
+ev.battery.get_range(); ev.battery.upgrade_battery(); ev.battery.get_range()</code></pre>`
+      },
+
+      // --- TOPIC 7 ---
+      {
+        id: "q7_1", topic: "t7", codeNum: "Question 7.1", type: "explain",
+        title: "Explain the try - except - else - finally structure: when does each block run? What is the difference between modes 'r', 'w' and 'a'? Why should you use with open(...)?",
+        hints: [
+          "Bước 1 (Tư duy): else chạy khi KHÔNG có lỗi trong try; finally LUÔN LUÔN chạy dù có lỗi hay không.",
+          "Bước 2 (Khung sườn): 'r'=đọc (lỗi nếu thiếu file), 'w'=ghi đè (xóa nội dung cũ), 'a'=ghi nối vào cuối. with open() tự động đóng file kể cả khi gặp lỗi.",
+          "Bước 3 (Đáp án đầy đủ bên dưới)"
+        ],
+        requiredKeywords: ["try", "except", "else", "finally", "with"],
+        rubric: [
+          "Giải thích đúng cả 4 khối try, except, else (chạy khi không có ngoại lệ) và finally (luôn luôn chạy).",
+          "Phân biệt 3 chế độ file 'r', 'w' (ghi đè), và 'a' (ghi nối tiếp).",
+          "Nêu được lợi ích của with open(...) (tự động đóng file giải phóng tài nguyên kể cả khi xảy ra exception)."
+        ],
+        solutionHtml: `
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong><code>try - except - else - finally</code>:</strong> <code>try</code> runs risky code; <code>except</code> runs if a matching exception occurs; <code>else</code> runs <em>only if no exception occurred</em> in <code>try</code>; <code>finally</code> <em>always runs</em> regardless of whether an exception happened.</li>
+            <li><strong>File modes:</strong> <code>'r'</code> read-only (default, raises <code>FileNotFoundError</code> if missing); <code>'w'</code> write (creates file or <em>overwrites</em> existing content); <code>'a'</code> append (writes to the end without erasing existing content).</li>
+            <li><strong><code>with open(...)</code>:</strong> Automatically closes the file once the block exits, even if an error occurs inside.</li>
+          </ul>`
+      },
+      {
+        id: "q7_2", topic: "t7", codeNum: "Question 7.2", type: "trace",
+        title: "What is the output of divide(10, b) for b = 2, b = 0 and b = 'x'?",
+        code: `def divide(a, b):\n    try:\n        result = a / b\n    except ZeroDivisionError:\n        print("Cannot divide by 0")\n    except TypeError:\n        print("Wrong data type")\n    else:\n        print("Result:", result)\n    finally:\n        print("Done")`,
+        expectedOutput: "Result: 5.0\nDone\nCannot divide by 0\nDone\nWrong data type\nDone",
+        altOutputs: ["Result: 5.0 Done Cannot divide by 0 Done Wrong data type Done"],
+        hints: [
+          "Bước 1 (Tư duy): Phép chia 10 / 2 luôn trả về float (5.0). Khối finally luôn in 'Done' ở cuối cả 3 lần gọi!",
+          "Bước 2 (Khung sườn): b=2 -> Result: 5.0 + Done | b=0 -> Cannot divide by 0 + Done | b='x' -> Wrong data type + Done.",
+          "Bước 3 (Đáp án & Bảng Trace đầy đủ bên dưới)"
+        ],
+        traceSteps: [
+          { step: "divide(10, 2)", val: "Result: 5.0 / Done", note: "Không lỗi -> chạy else (5.0 dạng float) rồi chạy finally" },
+          { step: "divide(10, 0)", val: "Cannot divide by 0 / Done", note: "Bắt ZeroDivisionError, bỏ qua else, chạy finally" },
+          { step: "divide(10, 'x')", val: "Wrong data type / Done", note: "Bắt TypeError, bỏ qua else, chạy finally" }
+        ],
+        solutionHtml: `<p><strong>1) b = 2:</strong> <code>Result: 5.0</code> then <code>Done</code><br><strong>2) b = 0:</strong> <code>Cannot divide by 0</code> then <code>Done</code><br><strong>3) b = 'x':</strong> <code>Wrong data type</code> then <code>Done</code></p>`
+      },
+      {
+        id: "q7_3", topic: "t7", codeNum: "Question 7.3", type: "write",
+        title: "Write a function count_words(filename) that counts words in a text file and prints a friendly message on FileNotFoundError. Call it for ['alice.txt', 'moby_dick.txt', 'siddhartha.txt'].",
+        hints: [
+          "Bước 1 (Tư duy): Bọc with open(filename, encoding='utf-8') as f: trong khối try, đọc nội dung bằng f.read(), tách từ bằng .split() và đếm bằng len().",
+          "Bước 2 (Khung sườn): except FileNotFoundError: print(f'Sorry, {filename} does not exist.')",
+          "Bước 3 (Code chuẩn bên dưới)"
+        ],
+        requiredKeywords: ["def", "try", "open", "split", "FileNotFoundError"],
+        rubric: [
+          "Dùng with open(filename) as f: bên trong khối try.",
+          "Đếm từ chuẩn xác bằng len(content.split()).",
+          "Bắt đúng ngoại lệ FileNotFoundError và in thông báo thân thiện.",
+          "Duyệt qua danh sách 3 file và gọi hàm."
+        ],
+        solutionHtml: `<pre class="bg-[#16192C] text-slate-100 p-3.5 rounded-xl font-mono text-xs overflow-x-auto"><code>def count_words(filename):
+    try:
+        with open(filename, encoding='utf-8') as f:
+            words = f.read().split()
+    except FileNotFoundError:
+        print(f"Sorry, the file '{filename}' was not found.")
+    else:
+        print(f"{filename} has about {len(words)} words.")
+
+for fname in ['alice.txt', 'moby_dick.txt', 'siddhartha.txt']:
+    count_words(fname)</code></pre>`
+      },
+      {
+        id: "q7_4", topic: "t7", codeNum: "Question 7.4", type: "write",
+        title: "Read pi_million_digits.txt (each line has leading/trailing spaces), join all lines into one string without spaces, and check if a birthday (ddmmyy) appears in it.",
+        hints: [
+          "Bước 1 (Tư duy): Duyệt từng dòng trong file, dùng line.strip() xóa khoảng trắng 2 đầu rồi nối lại thành một chuỗi pi_string duy nhất.",
+          "Bước 2 (Khung sườn): pi_string = ''.join(line.strip() for line in f) -> if birthday in pi_string: ...",
+          "Bước 3 (Code chuẩn bên dưới)"
+        ],
+        requiredKeywords: ["open", "strip", "in", "input"],
+        rubric: [
+          "Mở file pi_million_digits.txt bằng with open(...).",
+          "Dùng .strip() trên từng dòng để xóa khoảng trắng đầu/cuối trước khi ghép chuỗi.",
+          "Dùng toán tử in để kiểm tra chuỗi ngày sinh ddmmyy có nằm trong chuỗi số pi hay không."
+        ],
+        solutionHtml: `<pre class="bg-[#16192C] text-slate-100 p-3.5 rounded-xl font-mono text-xs overflow-x-auto"><code>with open('pi_million_digits.txt') as f:
+    pi_string = ''.join(line.strip() for line in f)
+
+birthday = input("Enter your birthday (ddmmyy): ")
+if birthday in pi_string:
+    print("Your birthday appears in the first million digits of pi!")
+else:
+    print("Your birthday does not appear.")</code></pre>`
+      },
+      {
+        id: "q7_5", topic: "t7", codeNum: "Question 7.5", type: "write",
+        title: "Read the user's name from username.json with json.load() and greet them. If the file does not exist yet (FileNotFoundError), ask for their name and save it with json.dump().",
+        hints: [
+          "Bước 1 (Tư duy): Thử mở file đọc trước (try -> with open('username.json') as f: username = json.load(f)). Nếu dính FileNotFoundError thì hỏi tên và mở mode 'w' để json.dump().",
+          "Bước 2 (Khung sườn): try: json.load(f) except FileNotFoundError: username = input(...); with open('username.json', 'w') as f: json.dump(username, f)",
+          "Bước 3 (Code chuẩn bên dưới)"
+        ],
+        requiredKeywords: ["import json", "json.load", "json.dump", "FileNotFoundError"],
+        rubric: [
+          "Import thư viện json.",
+          "Dùng json.load(f) để đọc dữ liệu và json.dump(username, f) với mode 'w' để lưu dữ liệu.",
+          "Bắt đúng lỗi FileNotFoundError cho lần chạy đầu tiên khi chưa có file."
+        ],
+        solutionHtml: `<pre class="bg-[#16192C] text-slate-100 p-3.5 rounded-xl font-mono text-xs overflow-x-auto"><code>import json
+
+filename = 'username.json'
+try:
+    with open(filename) as f:
+        username = json.load(f)
+except FileNotFoundError:
+    username = input("What is your name? ")
+    with open(filename, 'w') as f:
+        json.dump(username, f)
+    print(f"We'll remember you when you come back, {username}!")
+else:
+    print(f"Welcome back, {username}!")</code></pre>`
+      },
+
+      // --- TOPIC 8 ---
+      {
+        id: "q8_1", topic: "t8", codeNum: "Question 8.1", type: "explain",
+        title: "Compare a NumPy array and a Python list (data type, memory, speed, operations). What is the difference between np.arange() and np.linspace()?",
+        hints: [
+          "Bước 1 (Tư duy): Kẻ bảng so sánh NumPy ndarray vs Python list theo đủ 4 tiêu chí đề bài hỏi.",
+          "Bước 2 (Khung sườn): np.arange(start, stop, step) chia theo BƯỚC NHẢY (không gồm stop); np.linspace(start, stop, num) chia theo SỐ LƯỢNG ĐIỂM đều nhau (bao gồm cả stop).",
+          "Bước 3 (Đáp án đầy đủ bên dưới)"
+        ],
+        requiredKeywords: ["homogeneous", "memory", "broadcasting", "arange", "linspace"],
+        rubric: [
+          "Kẻ bảng so sánh đủ 4 tiêu chí: Data type (đồng nhất vs hỗn hợp), Memory (ít hơn vs tốn hơn), Speed (nhanh hơn nhờ C vectorization), Operations (element-wise & broadcasting).",
+          "Phân biệt rõ np.arange() (xác định bước nhảy step, bỏ stop) và np.linspace() (xác định tổng số điểm num, bao gồm cả stop)."
+        ],
+        solutionHtml: `
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>NumPy array vs Python list:</strong>
+              <br>• <em>Data type:</em> NumPy array is homogeneous (single dtype); Python list is heterogeneous.
+              <br>• <em>Memory & Speed:</em> NumPy uses contiguous memory blocks, consuming much less memory and executing vectorized C operations orders of magnitude faster.
+              <br>• <em>Operations:</em> NumPy supports element-wise math and broadcasting directly (e.g., <code>a * 2</code> multiplies every element), whereas <code>list * 2</code> repeats the list.
+            </li>
+            <li><strong><code>np.arange()</code> vs <code>np.linspace()</code>:</strong> <code>np.arange(start, stop, step)</code> generates values using a fixed <em>step size</em> (excluding <code>stop</code>). <code>np.linspace(start, stop, num)</code> generates an exact <em>number of evenly spaced points</em> (including <code>stop</code>).</li>
+          </ul>`
+      },
+      {
+        id: "q8_2", topic: "t8", codeNum: "Question 8.2", type: "trace",
+        title: "What is the output? Remember that a NumPy slice is a view, not a copy!",
+        code: `import numpy as np\nx = np.arange(12).reshape(3, 4)\nprint(x.ndim, x.shape, x.size)\nprint(x[1, 2], x[:, 1], x[-1, ::2])\nsub = x[:2, :2]\nsub[0, 0] = 99\nprint(x[0, 0])`,
+        expectedOutput: "2 (3, 4) 12\n6 [1 5 9] [ 8 10]\n99",
+        altOutputs: ["2 (3, 4) 12 6 [1 5 9] [8 10] 99", "2 (3, 4) 12\n6 [1 5 9] [8 10]\n99"],
+        hints: [
+          "Bước 1 (Tư duy): Mảng x (3 hàng, 4 cột) chứa số từ 0 đến 11: hàng 0 là [0,1,2,3], hàng 1 là [4,5,6,7], hàng 2 là [8,9,10,11].",
+          "Bước 2 (Khung sườn): x[1,2]=6; x[:,1]=[1 5 9]; x[-1,::2]=[8 10]. Sửa sub[0,0]=99 làm thay đổi luôn x[0,0] thành 99 vì slice là view!",
+          "Bước 3 (Đáp án & Bảng Trace đầy đủ bên dưới)"
+        ],
+        traceSteps: [
+          { step: "x.ndim, x.shape, x.size", val: "2 (3, 4) 12", note: "Mảng 2 chiều, 3 hàng x 4 cột = 12 phần tử" },
+          { step: "x[1, 2]", val: "6", note: "Hàng index 1 ([4,5,6,7]), cột index 2 -> 6" },
+          { step: "x[:, 1] & x[-1, ::2]", val: "[1 5 9] & [8 10]", note: "Cột 1 tất cả hàng; hàng cuối bước nhảy 2" },
+          { step: "sub[0, 0] = 99 -> x[0, 0]", val: "99", note: "Slice trong NumPy trả về view dùng chung bộ nhớ với x" }
+        ],
+        solutionHtml: `<p><strong>Output:</strong><br><code>2 (3, 4) 12</code><br><code>6 [1 5 9] [ 8 10]</code><br><code>99</code> (because slicing returns a <em>view</em>, not a copy; use <code>.copy()</code> to avoid modifying <code>x</code>).</p>`
+      },
+      {
+        id: "q8_3", topic: "t8", codeNum: "Question 8.3", type: "explain",
+        title: "State the 3 rules of broadcasting. Find the result shape (or say error) for: (3, 1) + (4,), (2, 3) + (3,), and (2, 3) + (2,).",
+        hints: [
+          "Bước 1 (Tư duy): Quy tắc 1: Đệm số 1 vào bên TRÁI shape mảng ít chiều hơn. Quy tắc 2: Chiều nào bằng 1 được kéo giãn cho khớp. Quy tắc 3: Khác nhau và không chiều nào bằng 1 -> Lỗi!",
+          "Bước 2 (Khung sườn): (3,1)+(1,4)->(3,4) | (2,3)+(1,3)->(2,3) | (2,3)+(1,2)->ValueError (3 != 2).",
+          "Bước 3 (Đáp án đầy đủ bên dưới)"
+        ],
+        requiredKeywords: ["left", "1", "(3, 4)", "(2, 3)", "error"],
+        rubric: [
+          "Nêu đủ 3 quy tắc broadcasting (đệm 1 bên trái, kéo giãn chiều có kích thước 1, báo lỗi nếu khác nhau và không có 1).",
+          "Tính đúng (3, 1) + (4,) -> (3, 4).",
+          "Tính đúng (2, 3) + (3,) -> (2, 3).",
+          "Chỉ ra (2, 3) + (2,) gây lỗi (ValueError) vì chiều cuối là 3 và 2 (không số nào bằng 1)."
+        ],
+        solutionHtml: `
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>3 Rules of Broadcasting:</strong>
+              <br>1. If arrays differ in number of dimensions, pad the smaller shape with <code>1</code>s on the <strong>left</strong>.
+              <br>2. If shapes disagree in any dimension, the dimension with size <code>1</code> is stretched to match the other.
+              <br>3. If sizes disagree in any dimension and neither is <code>1</code>, raise a <code>ValueError</code>.
+            </li>
+            <li><strong>Results:</strong>
+              <br>• <code>(3, 1) + (4,)</code> &rarr; <code>(3, 1) + (1, 4)</code> &rarr; <strong><code>(3, 4)</code></strong>
+              <br>• <code>(2, 3) + (3,)</code> &rarr; <code>(2, 3) + (1, 3)</code> &rarr; <strong><code>(2, 3)</code></strong>
+              <br>• <code>(2, 3) + (2,)</code> &rarr; <code>(2, 3) + (1, 2)</code> &rarr; <strong>Error</strong> (last dimensions 3 and 2 do not match and neither is 1).
+            </li>
+          </ul>`
+      },
+      {
+        id: "q8_4", topic: "t8", codeNum: "Question 8.4", type: "write",
+        title: "Given x = np.array([[5, 0, 3, 3], [7, 9, 3, 5], [2, 4, 7, 6]]), use boolean masks and aggregation to: check if any value > 8; count 3s; sum items > 3; product of odd numbers; count values < 6 in each row.",
+        hints: [
+          "Bước 1 (Tư duy): Nhớ quy tắc axis: axis=1 tính ngang theo từng hàng (each row).",
+          "Bước 2 (Khung sườn): np.any(x > 8) | np.sum(x == 3) | x[x > 3].sum() | np.prod(x[x % 2 == 1]) | np.sum(x < 6, axis=1)",
+          "Bước 3 (Code chuẩn bên dưới)"
+        ],
+        requiredKeywords: ["any", "sum", "prod", "axis=1"],
+        rubric: [
+          "Dùng np.any(x > 8) -> True.",
+          "Đếm số 3 bằng np.sum(x == 3) hoặc np.count_nonzero(x == 3) -> 3.",
+          "Tính tổng phần tử > 3 bằng x[x > 3].sum() -> 43.",
+          "Tính tích số lẻ bằng np.prod(x[x % 2 == 1]) -> 297675.",
+          "Đếm phần tử < 6 trên từng hàng bằng np.sum(x < 6, axis=1) -> array([4, 2, 2])."
+        ],
+        solutionHtml: `<pre class="bg-[#16192C] text-slate-100 p-3.5 rounded-xl font-mono text-xs overflow-x-auto"><code>import numpy as np
+x = np.array([[5, 0, 3, 3], [7, 9, 3, 5], [2, 4, 7, 6]])
+
+print(np.any(x > 8))               # True
+print(np.sum(x == 3))              # 3
+print(x[x > 3].sum())              # 43
+print(np.prod(x[x % 2 == 1]))      # 297675
+print(np.sum(x < 6, axis=1))       # [4 2 2]</code></pre>`
+      },
+      {
+        id: "q8_5", topic: "t8", codeNum: "Question 8.5", type: "explain",
+        title: "Explain fancy indexing. Compare np.sort(), np.argsort() and np.partition(). Join two (2, 3) arrays into (4, 3) and (2, 6) using np.concatenate, np.vstack and np.hstack.",
+        hints: [
+          "Bước 1 (Tư duy): Fancy indexing truyền mảng/list chỉ số để lấy nhiều phần tử cùng lúc (trả về copy, không phải view). axis=0 ghép dọc (tăng số hàng), axis=1 ghép ngang (tăng số cột).",
+          "Bước 2 (Khung sườn): (4, 3): np.concatenate([a, b], axis=0) hoặc np.vstack([a, b]). (2, 6): np.concatenate([a, b], axis=1) hoặc np.hstack([a, b]).",
+          "Bước 3 (Đáp án & Code chuẩn bên dưới)"
+        ],
+        requiredKeywords: ["argsort", "partition", "concatenate", "vstack", "hstack"],
+        rubric: [
+          "Giải thích đúng fancy indexing (truyền list/array các chỉ số, trả về bản sao copy).",
+          "So sánh đúng np.sort() (giá trị đã xếp), np.argsort() (chỉ số sắp xếp), np.partition(arr, K) (đưa K phần tử nhỏ nhất sang bên trái).",
+          "Viết đúng lệnh ghép thành (4, 3) với axis=0 / vstack và thành (2, 6) với axis=1 / hstack."
+        ],
+        solutionHtml: `<pre class="bg-[#16192C] text-slate-100 p-3.5 rounded-xl font-mono text-xs overflow-x-auto"><code># Fancy indexing: passing arrays/lists of indices to access multiple elements at once (returns a copy).
+# np.sort(): returns sorted values | np.argsort(): returns indices that would sort the array
+# np.partition(arr, K): places the K smallest elements on the left (in arbitrary order).
+
+import numpy as np
+a = np.ones((2, 3))
+b = np.zeros((2, 3))
+
+shape_4_3 = np.concatenate([a, b], axis=0)  # or np.vstack([a, b])
+shape_2_6 = np.concatenate([a, b], axis=1)  # or np.hstack([a, b])</code></pre>`
+      }
+    ];
+
+    // ==================== STATE & LOCALSTORAGE ====================
+    const STORAGE_KEY = 'py4ds_master_hub_v2';
+    let currentTopic = 't2'; // Default to Topic 2 (Strings & RegEx)
+    let currentMode = 'exam'; // Open Exam / Outline Practice tab right away so user sees the upgrade!
+    let streak = 0;
+
+    // Drill & Cloze state
+    let drillQueue = [];
+    let masteredDrillIds = new Set();
+    let drillPhase = 'answering';
+    let currentCardObj = null;
+    let clozeDifficulty = 'easy';
+
+    // Exam state
+    let examStatusMap = {}; // { qId: 'todo' | 'review' | 'mastered' }
+    let examDraftsMap = {}; // { qId: string }
+    let examTraceInputs = {}; // { qId: string }
+    let examHintLevel = {}; // { qId: 0 | 1 | 2 | 3 }
+    let examTypeFilter = 'all';
+    let examStatusFilter = 'all';
+    let mockExamIds = null; // null or array of 3 qIds
+    let mockTimerInterval = null;
+    let mockSeconds = 0;
+
+    // Theory Interactive state
+    let activeSlicingPreset = 0;
+    let activeRegexCategory = 'meta';
+    let selectedRegexItem = 0;
+    let activeBroadcastCase = 0;
+    let activeTryBranch = 'ok';
+    let activeCopyMode = 'ref';
+    let activeLoopMode = 'normal';
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          masteredDrillIds: Array.from(masteredDrillIds),
+          examStatusMap,
+          examDraftsMap,
+          examTraceInputs,
+          streak
+        }));
+      } catch (e) {}
+    }
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (Array.isArray(data.masteredDrillIds)) masteredDrillIds = new Set(data.masteredDrillIds);
+        if (data.examStatusMap) examStatusMap = data.examStatusMap;
+        if (data.examDraftsMap) examDraftsMap = data.examDraftsMap;
+        if (data.examTraceInputs) examTraceInputs = data.examTraceInputs;
+        if (typeof data.streak === 'number') streak = data.streak;
+      } catch (e) {}
+    }
+
+    // ==================== THEME & NAVIGATION ====================
+    function initTheme() {
+      const saved = localStorage.getItem('py_quiz_theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('py_quiz_theme', isDark ? 'dark' : 'light');
+    }
+
+    function renderTopicBar() {
+      const bar = document.getElementById('topic-bar');
+      bar.innerHTML = TOPICS_META.map(t => {
+        const isSelected = t.id === currentTopic;
+        const topicQs = t.id === 'all' ? EXAM_QUESTIONS : EXAM_QUESTIONS.filter(q => q.topic === t.id);
+        const masteredQs = topicQs.filter(q => examStatusMap[q.id] === 'mastered').length;
+
+        return `
+          <button onclick="switchTopic('${t.id}')"
+            class="px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 shrink-0 ${
+              isSelected
+                ? 'bg-quizlet-indigo text-white shadow-sm'
+                : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-quizlet-indigo'
+            }">
+            <span>${t.title}</span>
+            <span class="px-1.5 py-0.2 rounded-full text-[10px] ${
+              isSelected
+                ? 'bg-white/20 text-white'
+                : (masteredQs === topicQs.length && topicQs.length > 0 ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400')
+            }">${masteredQs}/${topicQs.length}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function switchTopic(topicId) {
+      currentTopic = topicId;
+      if (mockExamIds) stopMockExam();
+      renderTopicBar();
+
+      // Update drill queue
+      const cards = getFilteredDrillCards();
+      drillQueue = cards.filter(c => !masteredDrillIds.has(c.id)).map(c => c.id);
+      if (drillQueue.length === 0 && cards.length > 0) {
+        drillQueue = cards.map(c => c.id);
+      }
+
+      if (currentMode === 'theory') renderTheoryView();
+      if (currentMode === 'drill') renderCurrentDrillCard();
+      if (currentMode === 'cloze') renderClozeTest();
+      if (currentMode === 'exam') renderExamQuestions();
+    }
+
+    function switchMode(mode) {
+      currentMode = mode;
+      ['theory', 'drill', 'cloze', 'exam'].forEach(m => {
+        const view = document.getElementById(`view-${m}`);
+        const tab = document.getElementById(`tab-${m}`);
+        if (m === mode) {
+          view.classList.remove('hidden');
+          tab.classList.add('bg-white', 'dark:bg-quizlet-darkCard', 'text-quizlet-indigo', 'dark:text-white', 'shadow-sm');
+          tab.classList.remove('text-slate-600', 'dark:text-slate-300');
+        } else {
+          view.classList.add('hidden');
+          tab.classList.remove('bg-white', 'dark:bg-quizlet-darkCard', 'text-quizlet-indigo', 'dark:text-white', 'shadow-sm');
+          tab.classList.add('text-slate-600', 'dark:text-slate-300');
+        }
+      });
+
+      if (mode === 'theory') renderTheoryView();
+      if (mode === 'drill') renderCurrentDrillCard();
+      if (mode === 'cloze') renderClozeTest();
+      if (mode === 'exam') renderExamQuestions();
+    }
+
+    function updateStreak(isCorrect) {
+      streak = isCorrect ? streak + 1 : 0;
+      document.getElementById('streak-count').textContent = streak;
+      saveProgress();
+    }
+
+    function updateGlobalExamPill() {
+      const masteredTotal = EXAM_QUESTIONS.filter(q => examStatusMap[q.id] === 'mastered').length;
+      document.getElementById('exam-mastered-pill').textContent = `${masteredTotal}/${EXAM_QUESTIONS.length}`;
+      renderTopicBar();
+    }
+
+    // ==================== TAB 1: THEORY VISUALIZATIONS FOR ALL 8 TOPICS ====================
+    function renderTheoryView() {
+      const meta = TOPICS_META.find(t => t.id === currentTopic) || TOPICS_META[1];
+      document.getElementById('theory-hero-title').textContent = meta.fullTitle;
+      const container = document.getElementById('theory-clusters-container');
+
+      const builders = {
+        t1: buildTopic1Theory,
+        t2: buildTopic2Theory,
+        t3: buildTopic3Theory,
+        t4: buildTopic4Theory,
+        t5: buildTopic5Theory,
+        t6: buildTopic6Theory,
+        t7: buildTopic7Theory,
+        t8: buildTopic8Theory
+      };
+
+      if (currentTopic === 'all') {
+        container.innerHTML = ['t1','t2','t3','t4','t5','t6','t7','t8'].map(id => builders[id]()).join('');
+      } else {
+        container.innerHTML = builders[currentTopic]();
+      }
+    }
+
+    function buildTopic1Theory() {
+      return `
+        <div class="animate-card bg-white dark:bg-quizlet-darkCard rounded-3xl p-6 sm:p-7 shadow-sm border border-slate-200/80 dark:border-slate-700/70 space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-700/70 pb-3">
+            <h3 class="text-lg font-extrabold">Topic 1: Biến (Label vs Box), Quy tắc đặt tên & Ép kiểu</h3>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-950 text-quizlet-indigo dark:text-indigo-300">Nền tảng</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-quizlet-darkInput border border-slate-200 dark:border-slate-700 space-y-1.5">
+              <div class="font-bold text-quizlet-indigo dark:text-indigo-300">🏷️ Variable là "label", KHÔNG phải "box"</div>
+              <p>Biến là nhãn tham chiếu trỏ tới giá trị trong bộ nhớ. Quy tắc đặt tên: chỉ dùng chữ cái, số, <code class="font-mono font-bold">_</code>; không bắt đầu bằng số; không dùng keywords/built-in functions.</p>
+              <div class="pt-1 font-mono text-xs">
+                • Keyword làm tên &rarr; <span class="text-rose-600 dark:text-rose-400 font-bold">SyntaxError</span><br>
+                • Biến chưa khai báo / sai chính tả &rarr; <span class="text-rose-600 dark:text-rose-400 font-bold">NameError</span>
+              </div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-quizlet-darkInput border border-slate-200 dark:border-slate-700 space-y-1.5">
+              <div class="font-bold text-emerald-600 dark:text-emerald-400">🔢 Numbers, Boolean, Input & Exceptions</div>
+              <p>Số lớn dùng <code class="font-mono">14_000_000</code>; gán nhiều biến <code class="font-mono">x, y, z = 0, 0, 0</code>; hằng số IN HOA <code class="font-mono">MAX_CONNECTIONS</code>.</p>
+              <p><code class="font-mono font-bold">input()</code> <strong>luôn trả về string</strong> &rarr; ép kiểu bằng <code class="font-mono">int()</code> / <code class="font-mono">float()</code> và bắt lỗi bằng <code class="font-mono font-bold">try / except ValueError</code>.</p>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function buildTopic2Theory() {
+      const chars = ['P', 'y', 't', 'h', 'o', 'n'];
+      const presets = [
+        { label: "s[1:4]", indices: [1, 2, 3], note: "Lấy từ index 1 ('y') đến trước 4 ('o') → 'yth'" },
+        { label: "s[:3]", indices: [0, 1, 2], note: "Bỏ trống start = lấy từ đầu tới trước 3 → 'Pyt'" },
+        { label: "s[::2]", indices: [0, 2, 4], note: "Bước nhảy 2 (index 0, 2, 4) → 'Pto'" },
+        { label: "s[::-1]", indices: [5, 4, 3, 2, 1, 0], note: "Bước nhảy -1 đảo ngược chuỗi → 'nohtyP'" }
+      ];
+      const curP = presets[activeSlicingPreset];
+      const boxes = chars.map((c, idx) => {
+        const active = curP.indices.includes(idx);
+        return `
+          <div class="flex flex-col items-center">
+            <span class="text-[11px] font-mono text-slate-400 mb-1">${idx}</span>
+            <div class="w-10 h-10 rounded-xl font-mono font-bold flex items-center justify-center border transition-all ${
+              active ? 'bg-quizlet-indigo text-white border-quizlet-indigo scale-105 shadow-sm' : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700'
+            }">${c}</div>
+            <span class="text-[10px] font-mono text-slate-400 mt-1">${idx - 6}</span>
+          </div>`;
+      }).join('');
+
+      const rxData = {
+        meta: [
+          { sym: "[]", desc: "Tập hợp ký tự (ví dụ [cb]at khớp cat, bat)" },
+          { sym: "^", desc: "Bắt đầu chuỗi (ví dụ ^Hello)" },
+          { sym: "$", desc: "Kết thúc chuỗi (ví dụ \\.py$)" },
+          { sym: "*", desc: "0 hoặc nhiều lần (ab*c khớp ac, abc, abbc)" },
+          { sym: "+", desc: "1 hoặc nhiều lần (ab+c khớp abc, abbc — không khớp ac)" },
+          { sym: "?", desc: "0 hoặc 1 lần (colou?r khớp color, colour)" },
+          { sym: "{n}", desc: "Lặp lại đúng n lần (\\d{4} khớp 4 chữ số)" },
+          { sym: "|", desc: "Hoặc either/or (cat|dog)" },
+          { sym: "()", desc: "Nhóm bắt giữ capture group ((ha){2} khớp haha)" },
+          { sym: "\\", desc: "Ký tự thoát escape (\\. khớp đúng dấu chấm)" }
+        ],
+        special: [
+          { sym: "\\d", desc: "Chữ số 0-9 (digit)" },
+          { sym: "\\D", desc: "KHÔNG phải chữ số (not a digit)" },
+          { sym: "\\w", desc: "Ký tự từ: chữ cái, số, dấu _ (letter/digit/_)" },
+          { sym: "\\W", desc: "KHÔNG phải ký tự từ (dấu cách, @, ., !...)" },
+          { sym: "\\s", desc: "Khoảng trắng (dấu cách, \\n, \\t)" },
+          { sym: "\\S", desc: "KHÔNG phải khoảng trắng" },
+          { sym: "\\b", desc: "Ranh giới từ (word boundary — \\bcat\\b không ăn vào scatter)" }
+        ],
+        func: [
+          { sym: "re.findall()", desc: "Trả về LIST chứa tất cả chuỗi khớp" },
+          { sym: "re.search() + .group()", desc: "Tìm khớp ĐẦU TIÊN (trả về Match object, gọi .group() để lấy chuỗi)" },
+          { sym: "re.split()", desc: "Tách chuỗi thành list theo pattern RegEx" },
+          { sym: "re.sub()", desc: "Thay thế các chuỗi khớp bằng chuỗi mới" }
+        ]
+      };
+      const curList = rxData[activeRegexCategory];
+      const curRx = curList[selectedRegexItem] || curList[0];
+
+      return `
+        <div class="animate-card bg-white dark:bg-quizlet-darkCard rounded-3xl p-6 sm:p-7 shadow-sm border border-slate-200/80 dark:border-slate-700/70 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-700/70 pb-3">
+            <h3 class="text-lg font-extrabold">Topic 2: Slicing Trực Quan & RegEx Explorer</h3>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-950 text-quizlet-indigo dark:text-indigo-300">Strings & RegEx</span>
+          </div>
+
+          <!-- Slicing Visualizer -->
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-quizlet-darkInput border border-slate-200 dark:border-slate-700 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase text-slate-500">🎮 Bấm thử Slicing trên <code class="font-mono text-slate-800 dark:text-white">s = "Python"</code>:</span>
+              <div class="flex gap-1.5">
+                ${presets.map((p, i) => `<button onclick="activeSlicingPreset=${i};renderTheoryView()" class="px-2.5 py-1 rounded-lg font-mono text-xs font-bold ${i===activeSlicingPreset?'bg-quizlet-indigo text-white':'bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600'}">${p.label}</button>`).join('')}
+              </div>
+            </div>
+            <div class="flex justify-center gap-2 py-1">${boxes}</div>
+            <div class="text-center text-xs font-semibold text-indigo-700 dark:text-indigo-300">${curP.note}</div>
+          </div>
+
+          <!-- String Methods Summary -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-quizlet-darkInput border border-slate-200 dark:border-slate-700">
+              <div class="font-bold text-emerald-600 dark:text-emerald-400 mb-1">11 String Methods (4 nhóm)</div>
+              <p>• <strong>Hoa/Thường:</strong> <code>.title()</code>, <code>.upper()</code>, <code>.lower()</code></p>
+              <p>• <strong>Gọt whitespace:</strong> <code>.strip()</code>, <code>.lstrip()</code>, <code>.rstrip()</code></p>
+              <p>• <strong>Tìm/Thay:</strong> <code>replace(old, new, count)</code>, <code>find(value, start, end)</code> (trả <code>-1</code> nếu không thấy), <code>.count()</code></p>
+              <p>• <strong>Chặt/Nối:</strong> <code>split(separator, maxsplit)</code>, <code>.join()</code></p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-quizlet-darkInput border border-slate-200 dark:border-slate-700">
+              <div class="font-bold text-violet-600 dark:text-violet-400 mb-1">Use in NLP (2 khái niệm)</div>
+              <p>• <strong>Lemmatization:</strong> Đưa từ biến thể về dạng gốc từ điển (<em>"running", "ran" &rarr; "run"</em>).</p>
+              <p>• <strong>Bag of Words (BoW):</strong> Bỏ thứ tự câu, chỉ đếm tần suất từng từ vào dictionary.</p>
+              <p class="mt-2 text-xs text-slate-500"><strong>String cơ bản:</strong> <code>'...'</code>, <code>"..."</code>, multiline <code>'''...'''</code>, <strong>immutable</strong>, whitespace <code>\\n</code>, <code>\\t</code>.</p>
+            </div>
+          </div>
+
+          <!-- RegEx Explorer -->
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-quizlet-darkInput border border-slate-200 dark:border-slate-700 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase text-rose-600 dark:text-rose-400">🔎 RegEx Explorer (module <code class="font-mono">re</code>, raw string <code class="font-mono">r'...'</code>)</span>
+              <div class="flex gap-1.5">
+                <button onclick="activeRegexCategory='meta';selectedRegexItem=0;renderTheoryView()" class="px-2.5 py-1 rounded-lg text-xs font-bold ${activeRegexCategory==='meta'?'bg-slate-900 text-white dark:bg-white dark:text-slate-900':'bg-white dark:bg-slate-800'}">Metacharacters</button>
+                <button onclick="activeRegexCategory='special';selectedRegexItem=0;renderTheoryView()" class="px-2.5 py-1 rounded-lg text-xs font-bold ${activeRegexCategory==='special'?'bg-slate-900 text-white dark:bg-white dark:text-slate-900':'bg-white dark:bg-slate-800'}">Special Sequences</button>
+                <button onclick="activeRegexCategory='func';selectedRegexItem=0;renderTheoryView()" class="px-2.5 py-1 rounded-lg text-xs font-bold ${activeRegexCategory==='func'?'bg-slate-900 text-white dark:bg-white dark:text-slate-900':'bg-white dark:bg-slate-800'}">Functions</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${curList.map((it, idx) => `<button onclick="selectedRegexItem=${idx};renderTheoryView()" class="px-3 py-1 rounded-lg font-mono text-xs font-bold border ${idx===selectedRegexItem?'bg-quizlet-indigo text-white border-quizlet-indigo':'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-600'}">${escapeHtml(it.sym)}</button>`).join('')}
+            </div>
+            <div class="p-3 rounded-xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm">
+              <code class="font-mono font-bold text-quizlet-indigo dark:text-indigo-300 mr-2">${escapeHtml(curRx.sym)}</code>
+              <span>${escapeHtml(curRx.desc)}</span>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function buildTopic3Theory() {
+      return `
+        <div class="animate-card bg-white dark:bg-quizlet-darkCard rounded-3xl p-6 sm:p-7 shadow-sm border border-slate-200/80 dark:border-slate-700/70 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-700/70 pb-3">
+            <h3 class="text-lg font-extrabold">Topic 3: Data Structures & Bẫy Tham Chiếu List</h3>
+            <div class="flex gap-1.5">
+              <button onclick="activeCopyMode='ref';renderTheoryView()" class="px-2.5 py-1 rounded-lg text-xs font-bold ${activeCopyMode==='ref'?'bg-rose-600 text-white':'bg-slate-100 dark:bg-slate-800'}">b = a (Bẫy!)</button>
+              <button onclick="activeCopyMode='copy';renderTheoryView()" class="px-2.5 py-1 rounded-lg text-xs font-bold ${activeCopyMode==='copy'?'bg-emerald-600 text-white':'bg-slate-100 dark:bg-slate-800'}">b = a.copy()</button>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-quizlet-darkInput border border-slate-200 dark:border-slate-700 text-xs sm:text-sm">
+            ${activeCopyMode === 'ref'
+              ? `<div class="text-rose-600 dark:text-rose-400 font-bold mb-1">⚠️ Khi viết <code>a = [1, 2]; b = a; b.append(3)</code>:</div><p>Cả <code>a</code> và <code>b</code> đều là 2 nhãn trỏ tới CÙNG 1 list trong bộ nhớ &rarr; <code>a</code> cũng bị đổi thành <code>[1, 2, 3]</code>!</p>`
+              : `<div class="text-emerald-600 dark:text-emerald-400 font-bold mb-1">✅ Khi viết <code>a = [1, 2]; b = a.copy()</code> (hoặc <code>a[:]</code>):</div><p>Tạo ra 1 vùng nhớ mới độc lập &rarr; sửa <code>b</code> không làm ảnh hưởng tới <code>a</code>.</p>`}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-quizlet-darkInput border border-slate-200 dark:border-slate-700">
+              <strong>List & Tuple:</strong> List <code>[]</code> mutable, vượt index báo <code>IndexError</code>; <code>sort()</code> sửa gốc trả <code>None</code>, <code>sorted()</code> trả list mới. Tuple <code>()</code> immutable.
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-quizlet-darkInput border border-slate-200 dark:border-slate-700">
+              <strong>Set & Dict:</strong> Set rỗng là <code>set()</code>; <code>discard()</code> xóa không lỗi. Dict thiếu khóa báo <code>KeyError</code>; dùng <code>d.get(key, default)</code> an toàn hơn.
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function buildTopic4Theory() {
+      return `
+        <div class="animate-card bg-white dark:bg-quizlet-darkCard rounded-3xl p-6 sm:p-7 shadow-sm border border-slate-200/80 dark:border-slate-700/70 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-700/70 pb-3">
+            <h3 class="text-lg font-extrabold">Topic 4: Control Flow & Luồng chạy <code>for ... break ... else</code></h3>
+            <div class="flex gap-1.5">
+              <button onclick="activeLoopMode='normal';renderTheoryView()" class="px-2.5 py-1 rounded-lg text-xs font-bold ${activeLoopMode==='normal'?'bg-emerald-600 text-white':'bg-slate-100 dark:bg-slate-800'}">Không gặp break</button>
+              <button onclick="activeLoopMode='break';renderTheoryView()" class="px-2.5 py-1 rounded-lg text-xs font-bold ${activeLoopMode==='break'?'bg-rose-600 text-white':'bg-slate-100 dark:bg-slate-800'}">Gặp lệnh break</button>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-quizlet-darkInput border border-slate-200 dark:border-slate-700 text-xs sm:text-sm">
+            ${activeLoopMode === 'normal'
+              ? `<p class="font-bold text-emerald-600 dark:text-emerald-400">✅ Vòng lặp chạy hết toàn bộ phần tử bình thường:</p><p class="mt-1">Khối <code>else:</code> ngay sau vòng <code>for</code> <strong>SẼ ĐƯỢC CHẠY</strong>.</p>`
+              : `<p class="font-bold text-rose-600 dark:text-rose-400">🛑 Vòng lặp bị ngắt giữa chừng bởi <code>break</code>:</p><p class="mt-1">Python nhảy thẳng ra ngoài, <strong>BỎ QUA hoàn toàn khối <code>else:</code></strong>.</p>`}
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+            • Kiểm tra list không rỗng: <code>if lst:</code> &nbsp;|&nbsp; <code>break</code> thoát hẳn vòng lặp, <code>continue</code> bỏ qua lượt hiện tại để sang lượt tiếp theo.
+          </p>
+        </div>`;
+    }
+
+    function buildTopic5Theory() {
+      return `
+        <div class="animate-card bg-white dark:bg-quizlet-darkCard rounded-3xl p-6 sm:p-7 shadow-sm border border-slate-200/80 dark:border-slate-700/70 space-y-4">
+          <h3 class="text-lg font-extrabold border-b border-slate-100 dark:border-slate-700/70 pb-3">Topic 5: Functions, Thứ tự Tham số & Generator</h3>
+          <div class="flex flex-wrap items-center justify-center gap-2 p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 text-xs sm:text-sm font-mono font-bold">
+            <span class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 shadow-sm">1. Normal (a, b)</span>
+            <span>&rarr;</span>
+            <span class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 shadow-sm text-indigo-600 dark:text-indigo-300">2. *args (tuple)</span>
+            <span>&rarr;</span>
+            <span class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 shadow-sm text-amber-600 dark:text-amber-300">3. Default (x=10)</span>
+            <span>&rarr;</span>
+            <span class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 shadow-sm text-emerald-600 dark:text-emerald-300">4. **kwargs (dict)</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-quizlet-darkInput border border-slate-200 dark:border-slate-700">
+              <strong>Bẫy tham số mặc định mutable:</strong> <code>def f(x, lst=[]):</code> chỉ khởi tạo <code>[]</code> 1 lần duy nhất lúc định nghĩa hàm!
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-quizlet-darkInput border border-slate-200 dark:border-slate-700">
+              <strong>Generator & Functional:</strong> <code>yield</code> tạm dừng và nhớ trạng thái; <code>lambda x: x**2</code>; <code>from functools import reduce</code>.
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function buildTopic6Theory() {
+      return `
+        <div class="animate-card bg-white dark:bg-quizlet-darkCard rounded-3xl p-6 sm:p-7 shadow-sm border border-slate-200/80 dark:border-slate-700/70 space-y-4">
+          <h3 class="text-lg font-extrabold border-b border-slate-100 dark:border-slate-700/70 pb-3">Topic 6: OOP up to Inheritance & Composition</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-quizlet-darkInput border border-slate-200 dark:border-slate-700">
+              <div class="font-bold text-indigo-600 dark:text-indigo-300 mb-1">1. Class & Constructor</div>
+              <p><code>__init__(self, ...)</code> tự chạy khi khởi tạo đối tượng (instantiation); <code>self</code> trỏ tới chính đối tượng đó.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-quizlet-darkInput border border-slate-200 dark:border-slate-700">
+              <div class="font-bold text-emerald-600 dark:text-emerald-300 mb-1">2. Inheritance & Overriding</div>
+              <p><code>class Child(Parent):</code> gọi <code>super().__init__(...)</code> ở dòng đầu; viết lại phương thức cùng tên ở lớp con gọi là <em>method overriding</em>.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-quizlet-darkInput border border-slate-200 dark:border-slate-700">
+              <div class="font-bold text-amber-600 dark:text-amber-300 mb-1">3. Instances as Attributes</div>
+              <p>Dùng object của lớp khác làm thuộc tính (ví dụ <code>self.battery = Battery()</code> bên trong <code>ElectricCar</code>).</p>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function buildTopic7Theory() {
+      const branches = {
+        ok: { label: "Không có lỗi", flow: "try (chạy hết) → else (CHẠY) → finally (CHẠY)" },
+        err: { label: "Có lỗi khớp except", flow: "try (dừng tại dòng lỗi) → except (CHẠY) → finally (CHẠY)" }
+      };
+      return `
+        <div class="animate-card bg-white dark:bg-quizlet-darkCard rounded-3xl p-6 sm:p-7 shadow-sm border border-slate-200/80 dark:border-slate-700/70 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-700/70 pb-3">
+            <h3 class="text-lg font-extrabold">Topic 7: Files, Exceptions & JSON</h3>
+            <div class="flex gap-1.5">
+              <button onclick="activeTryBranch='ok';renderTheoryView()" class="px-2.5 py-1 rounded-lg text-xs font-bold ${activeTryBranch==='ok'?'bg-emerald-600 text-white':'bg-slate-100 dark:bg-slate-800'}">Khi không lỗi</button>
+              <button onclick="activeTryBranch='err';renderTheoryView()" class="px-2.5 py-1 rounded-lg text-xs font-bold ${activeTryBranch==='err'?'bg-rose-600 text-white':'bg-slate-100 dark:bg-slate-800'}">Khi dính Exception</button>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-quizlet-darkInput border border-slate-200 dark:border-slate-700 font-mono text-xs sm:text-sm text-center font-bold text-indigo-700 dark:text-indigo-300">
+            ${branches[activeTryBranch].flow}
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+            • <code>with open('f.txt', 'w') as f:</code> tự động đóng file. Modes: <code>'r'</code> (đọc), <code>'w'</code> (ghi đè), <code>'a'</code> (ghi nối).<br>
+            • JSON: <code>json.dump(obj, f)</code> để ghi ra file; <code>json.load(f)</code> để đọc từ file.
+          </p>
+        </div>`;
+    }
+
+    function buildTopic8Theory() {
+      const cases = [
+        { label: "(3, 1) + (4,)", step1: "(3, 1) và (1, 4)", step2: "Kéo giãn số 1 -> (3, 4) và (3, 4)", res: "✅ Hợp lệ → Shape kết quả: (3, 4)", ok: true },
+        { label: "(2, 3) + (3,)", step1: "(2, 3) và (1, 3)", step2: "Kéo giãn số 1 -> (2, 3) và (2, 3)", res: "✅ Hợp lệ → Shape kết quả: (2, 3)", ok: true },
+        { label: "(2, 3) + (2,)", step1: "(2, 3) và (1, 2)", step2: "Chiều cuối là 3 và 2 (không số nào bằng 1)", res: "❌ ValueError (Không thể broadcast!)", ok: false }
+      ];
+      const cur = cases[activeBroadcastCase];
+      return `
+        <div class="animate-card bg-white dark:bg-quizlet-darkCard rounded-3xl p-6 sm:p-7 shadow-sm border border-slate-200/80 dark:border-slate-700/70 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-700/70 pb-3">
+            <h3 class="text-lg font-extrabold">Topic 8: NumPy & Trình kiểm tra 3 Quy tắc Broadcasting</h3>
+            <div class="flex gap-1.5">
+              ${cases.map((c, i) => `<button onclick="activeBroadcastCase=${i};renderTheoryView()" class="px-2.5 py-1 rounded-lg font-mono text-xs font-bold ${i===activeBroadcastCase?'bg-quizlet-indigo text-white':'bg-slate-100 dark:bg-slate-800'}">${c.label}</button>`).join('')}
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-quizlet-darkInput border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1.5">
+            <div><strong>Bước 1 (Đệm 1 bên trái):</strong> <code class="font-mono">${cur.step1}</code></div>
+            <div><strong>Bước 2 (Kéo giãn chiều = 1):</strong> ${cur.step2}</div>
+            <div class="font-bold ${cur.ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${cur.res}</div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+            • <strong>View vs Copy:</strong> Slice mảng NumPy trả về <em>view</em> (sửa sub-array làm đổi mảng gốc); dùng <code>.copy()</code> để tách biệt.<br>
+            • <strong>Axis:</strong> <code>axis=0</code> tính dọc theo cột (down rows); <code>axis=1</code> tính ngang theo từng hàng (across columns).
+          </p>
+        </div>`;
+    }
+
+    // ==================== TAB 2 & 3: DRILL & FULL CLOZE LOGIC ====================
+    function getFilteredDrillCards() {
+      if (currentTopic === 'all') return DRILL_CARDS_DATA;
+      return DRILL_CARDS_DATA.filter(c => c.topic === currentTopic);
+    }
+
+    function normalizeUserValue(val, blankDef) {
+      let cleaned = val.trim();
+      if (blankDef.normalizeSpaces) {
+        cleaned = cleaned.replace(/\s*,\s*/g, ', ').replace(/\s*=\s*/g, ' = ').replace(/\s+/g, ' ');
+      }
+      if (!blankDef.caseSensitive) cleaned = cleaned.toLowerCase();
+      return cleaned;
+    }
+
+    function checkSingleBlank(userVal, blankDef) {
+      const normUser = normalizeUserValue(userVal, blankDef);
+      const normTarget = normalizeUserValue(blankDef.ans, blankDef);
+      if (normUser === normTarget) return true;
+      if (blankDef.alt && Array.isArray(blankDef.alt)) {
+        return blankDef.alt.some(a => normalizeUserValue(a, blankDef) === normUser);
+      }
+      return false;
+    }
+
+    function renderCharDiffHtml(userRaw, targetRaw) {
+      const u = userRaw.trim();
+      const t = targetRaw;
+      const maxLen = Math.max(u.length, t.length);
+      let html = '<div class="flex flex-wrap items-center gap-0.5 mt-1.5">';
+      for (let i = 0; i < maxLen; i++) {
+        const uChar = u[i], tChar = t[i];
+        if (uChar === tChar && tChar !== undefined) {
+          const disp = tChar === ' ' ? '␣' : escapeHtml(tChar);
+          html += `<span class="char-box bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-700">${disp}</span>`;
+        } else if (tChar !== undefined) {
+          const exp = tChar === ' ' ? '␣' : escapeHtml(tChar);
+          html += `<span class="char-box bg-rose-100 dark:bg-rose-900/70 text-rose-800 dark:text-rose-200 border border-rose-400 ring-1 ring-rose-400">${exp}</span>`;
+        } else {
+          const ext = uChar === ' ' ? '␣' : escapeHtml(uChar);
+          html += `<span class="char-box bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-200 border border-amber-300 line-through opacity-75">${ext}</span>`;
+        }
+      }
+      return html + '</div>';
+    }
+
+    function updateDrillProgressUI() {
+      const cards = getFilteredDrillCards();
+      const total = cards.length;
+      const mastered = cards.filter(c => masteredDrillIds.has(c.id)).length;
+      document.getElementById('mastered-count').textContent = mastered;
+      document.getElementById('total-cards-count').textContent = total;
+      document.getElementById('remaining-count').textContent = drillQueue.length;
+      document.getElementById('mastery-bar').style.width = `${total > 0 ? Math.round((mastered / total) * 100) : 0}%`;
+    }
+
+    function renderCurrentDrillCard() {
+      updateDrillProgressUI();
+      if (drillQueue.length === 0) {
+        document.getElementById('drill-card-container').classList.add('hidden');
+        document.getElementById('drill-complete').classList.remove('hidden');
+        return;
+      }
+      document.getElementById('drill-card-container').classList.remove('hidden');
+      document.getElementById('drill-complete').classList.add('hidden');
+
+      currentCardObj = DRILL_CARDS_DATA.find(c => c.id === drillQueue[0]);
+      drillPhase = 'answering';
+
+      document.getElementById('drill-category').textContent = currentCardObj.category;
+      document.getElementById('drill-prompt-vi').textContent = currentCardObj.promptVi;
+      document.getElementById('drill-hint-box').classList.add('hidden');
+      document.getElementById('drill-hint-text').textContent = currentCardObj.hint;
+      document.getElementById('drill-feedback').classList.add('hidden');
+      document.getElementById('btn-hint').disabled = false;
+      document.getElementById('btn-dont-know').disabled = false;
+
+      const submitBtn = document.getElementById('btn-submit');
+      submitBtn.textContent = "Kiểm tra (Enter)";
+      submitBtn.className = "px-6 py-3 rounded-xl text-sm sm:text-base font-bold text-white bg-quizlet-indigo hover:bg-quizlet-indigoHover shadow-sm transition-all ml-auto";
+
+      const sentenceContainer = document.getElementById('drill-sentence');
+      sentenceContainer.innerHTML = '';
+
+      currentCardObj.segments.forEach(seg => {
+        if (typeof seg === 'string') {
+          const span = document.createElement('span');
+          span.textContent = seg;
+          sentenceContainer.appendChild(span);
+        } else {
+          const wrap = document.createElement('span');
+          wrap.className = "inline-flex items-center flex-wrap align-baseline my-0.5";
+
+          const input = document.createElement('input');
+          input.type = 'text';
+          input.autocomplete = 'off';
+          input.autocapitalize = 'off';
+          input.spellcheck = false;
+          input.style.width = `${seg.width}px`;
+          input.className = 'blank-input text-sm sm:text-base';
+          input.placeholder = '...';
+          input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); handleDrillAction(); } });
+          wrap.appendChild(input);
+
+          if (seg.label) {
+            const lbl = document.createElement('span');
+            lbl.className = "text-[11px] sm:text-xs font-medium text-indigo-600 dark:text-indigo-300 bg-indigo-50/90 dark:bg-indigo-950/70 px-1.5 py-0.5 rounded ml-0.5 mr-1 border border-indigo-200/70 dark:border-indigo-800/60";
+            lbl.textContent = `(${seg.label})`;
+            wrap.appendChild(lbl);
+          }
+          sentenceContainer.appendChild(wrap);
+        }
+      });
+
+      const firstInput = sentenceContainer.querySelector('input');
+      if (firstInput) firstInput.focus();
+    }
+
+    function showHint() {
+      document.getElementById('drill-hint-box').classList.remove('hidden');
+      const firstInput = document.querySelector('#drill-sentence input:not([disabled])');
+      if (firstInput) firstInput.focus();
+    }
+
+    function revealAnswer() { if (drillPhase === 'answering') evaluateDrillCard(true); }
+    function handleDrillAction() { drillPhase === 'answering' ? evaluateDrillCard(false) : renderCurrentDrillCard(); }
+
+    function evaluateDrillCard(forceGiveUp) {
+      const inputs = Array.from(document.querySelectorAll('#drill-sentence input'));
+      const blankDefs = currentCardObj.segments.filter(s => typeof s === 'object');
+      let allCorrect = !forceGiveUp;
+      const results = inputs.map((inp, idx) => {
+        const def = blankDefs[idx];
+        const ok = !forceGiveUp && checkSingleBlank(inp.value, def);
+        if (!ok) allCorrect = false;
+        return { input: inp, def, ok, userText: inp.value };
+      });
+
+      const feedbackEl = document.getElementById('drill-feedback');
+      const submitBtn = document.getElementById('btn-submit');
+      document.getElementById('btn-hint').disabled = true;
+      document.getElementById('btn-dont-know').disabled = true;
+
+      if (allCorrect) {
+        results.forEach(r => { r.input.classList.add('blank-correct'); r.input.value = r.def.ans; r.input.disabled = true; });
+        masteredDrillIds.add(currentCardObj.id);
+        drillQueue.shift();
+        updateStreak(true);
+        updateDrillProgressUI();
+
+        feedbackEl.className = "mt-5 p-4 rounded-2xl border bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-200 font-semibold";
+        feedbackEl.innerHTML = `🎉 Chính xác từng ký tự! Thẻ đã được lưu vào <strong>Đã thuộc</strong>.`;
+        feedbackEl.classList.remove('hidden');
+        drillPhase = 'reviewing_correct';
+        submitBtn.textContent = "Tiếp tục (Enter) →";
+        submitBtn.className = "px-6 py-3 rounded-xl text-sm sm:text-base font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-sm ml-auto";
+        submitBtn.focus();
+      } else {
+        updateStreak(false);
+        results.forEach(r => { r.input.disabled = true; r.input.classList.add(r.ok ? 'blank-correct' : 'blank-wrong'); });
+        const failedId = drillQueue.shift();
+        drillQueue.splice(Math.min(2, drillQueue.length), 0, failedId);
+        updateDrillProgressUI();
+
+        const listHtml = results.map((r, i) => `
+          <div class="p-2.5 rounded-xl bg-white/80 dark:bg-slate-900/60 border border-rose-200/70 dark:border-rose-800/50 text-xs sm:text-sm">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-bold">${r.ok ? '✅' : '❌'} Ô ${i + 1} ${r.def.label ? `(${r.def.label})` : ''}:</span>
+              <code class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 font-mono font-bold text-emerald-800 dark:text-emerald-300 border border-emerald-300">${escapeHtml(r.def.ans)}</code>
+            </div>
+            ${!r.ok ? renderCharDiffHtml(r.userText, r.def.ans) : ''}
+          </div>`).join('');
+
+        feedbackEl.className = "mt-5 p-4 rounded-2xl border bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800/60 text-rose-900 dark:text-rose-200 space-y-2";
+        feedbackEl.innerHTML = `<div class="font-bold">🔍 So sánh từng ký tự (ô đỏ là ký tự sai/thiếu):</div>${listHtml}`;
+        feedbackEl.classList.remove('hidden');
+        drillPhase = 'reviewing_wrong';
+        submitBtn.textContent = "Đã hiểu, tiếp tục (Enter) →";
+        submitBtn.className = "px-6 py-3 rounded-xl text-sm sm:text-base font-bold text-white bg-rose-600 hover:bg-rose-700 shadow-sm ml-auto";
+        submitBtn.focus();
+      }
+    }
+
+    function shuffleDrillQueue() {
+      for (let i = drillQueue.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [drillQueue[i], drillQueue[j]] = [drillQueue[j], drillQueue[i]];
+      }
+      renderCurrentDrillCard();
+    }
+
+    function resetDrillProgress() {
+      const cards = getFilteredDrillCards();
+      cards.forEach(c => masteredDrillIds.delete(c.id));
+      drillQueue = cards.map(c => c.id);
+      saveProgress();
+      renderCurrentDrillCard();
+    }
+
+    // Cloze mode
+    function setClozeDifficulty(level) {
+      clozeDifficulty = level;
+      ['easy', 'medium', 'hard'].forEach(lvl => {
+        const btn = document.getElementById(`diff-${lvl}`);
+        if (lvl === level) {
+          btn.classList.add('bg-white', 'dark:bg-quizlet-darkCard', 'text-quizlet-indigo', 'dark:text-white', 'shadow-sm');
+          btn.classList.remove('text-slate-600', 'dark:text-slate-300');
+        } else {
+          btn.classList.remove('bg-white', 'dark:bg-quizlet-darkCard', 'text-quizlet-indigo', 'dark:text-white', 'shadow-sm');
+          btn.classList.add('text-slate-600', 'dark:text-slate-300');
+        }
+      });
+      renderClozeTest();
+    }
+
+    function renderClozeTest() {
+      const diffNum = clozeDifficulty === 'easy' ? 1 : (clozeDifficulty === 'medium' ? 2 : 3);
+      const areaEl = document.getElementById('cloze-content-area');
+      areaEl.innerHTML = '';
+      document.getElementById('cloze-score-banner').classList.add('hidden');
+
+      const topicIds = currentTopic === 'all' ? ['t1','t2','t3','t4','t5','t6','t7','t8'] : [currentTopic];
+      topicIds.forEach(tid => {
+        const sheet = CLOZE_SHEETS[tid];
+        if (!sheet) return;
+        const h3 = document.createElement('h3');
+        h3.className = "text-lg font-extrabold text-[#2B579A] dark:text-indigo-400 border-b border-slate-200 dark:border-slate-700 pb-2";
+        h3.textContent = sheet.title;
+        areaEl.appendChild(h3);
+
+        const ul = document.createElement('ul');
+        ul.className = "space-y-4 text-sm sm:text-base leading-loose list-disc pl-5 sm:pl-6";
+        sheet.bullets.forEach(bSegs => {
+          const li = document.createElement('li');
+          bSegs.forEach(seg => {
+            if (typeof seg === 'string') {
+              li.appendChild(document.createTextNode(seg));
+            } else if (seg.subBullets) {
+              const subUl = document.createElement('ul');
+              subUl.className = "list-[circle] pl-5 mt-2 space-y-2.5";
+              seg.subBullets.forEach(sub => {
+                const subLi = document.createElement('li');
+                sub.forEach(s => appendClozeToken(subLi, s, diffNum));
+                subUl.appendChild(subLi);
+              });
+              li.appendChild(subUl);
+            } else {
+              appendClozeToken(li, seg, diffNum);
+            }
+          });
+          ul.appendChild(li);
+        });
+        areaEl.appendChild(ul);
+      });
+    }
+
+    function appendClozeToken(parentEl, seg, diffNum) {
+      if (typeof seg === 'string') {
+        parentEl.appendChild(document.createTextNode(seg));
+        return;
+      }
+      if (diffNum >= seg.minDiff) {
+        const wrap = document.createElement('span');
+        wrap.className = "inline-flex items-center flex-wrap align-baseline";
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.autocomplete = 'off';
+        inp.spellcheck = false;
+        inp.style.width = `${seg.width}px`;
+        inp.className = 'blank-input text-xs sm:text-sm';
+        inp.placeholder = '...';
+        inp.dataset.ans = seg.ans;
+        inp.dataset.caseSensitive = seg.caseSensitive ? '1' : '0';
+        inp.dataset.normalizeSpaces = seg.normalizeSpaces ? '1' : '0';
+        wrap.appendChild(inp);
+
+        if (seg.label) {
+          const lbl = document.createElement('span');
+          lbl.className = "text-[11px] font-medium text-indigo-600 dark:text-indigo-300 bg-indigo-50/90 dark:bg-indigo-950/70 px-1.5 py-0.2 rounded ml-0.5 mr-1 border border-indigo-200/70 dark:border-indigo-800/60";
+          lbl.textContent = `(${seg.label})`;
+          wrap.appendChild(lbl);
+        }
+
+        const corr = document.createElement('span');
+        corr.className = "cloze-correction hidden ml-1 px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/70 text-emerald-800 dark:text-emerald-200 font-mono text-xs font-bold border border-emerald-300";
+        corr.textContent = seg.ans;
+        wrap.appendChild(corr);
+        parentEl.appendChild(wrap);
+      } else {
+        const el = document.createElement(seg.isCode ? 'code' : 'strong');
+        el.className = seg.isCode ? "font-mono text-xs sm:text-sm px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-indigo-600 dark:text-indigo-300 font-semibold" : "font-bold";
+        el.textContent = seg.ans;
+        parentEl.appendChild(el);
+      }
+    }
+
+    function checkAllCloze() {
+      const inputs = Array.from(document.querySelectorAll('#cloze-content-area input.blank-input'));
+      if (!inputs.length) return;
+      let okCount = 0;
+      inputs.forEach(inp => {
+        const def = { ans: inp.dataset.ans, caseSensitive: inp.dataset.caseSensitive === '1', normalizeSpaces: inp.dataset.normalizeSpaces === '1' };
+        const ok = checkSingleBlank(inp.value, def);
+        const corr = inp.parentElement.querySelector('.cloze-correction');
+        inp.classList.remove('blank-correct', 'blank-wrong');
+        if (ok) { okCount++; inp.classList.add('blank-correct'); inp.value = def.ans; corr.classList.add('hidden'); }
+        else { inp.classList.add('blank-wrong'); corr.classList.remove('hidden'); }
+      });
+      const pct = Math.round((okCount / inputs.length) * 100);
+      const banner = document.getElementById('cloze-score-banner');
+      banner.classList.remove('hidden');
+      banner.className = `animate-card rounded-2xl p-4 sm:p-5 border flex flex-wrap items-center justify-between gap-4 ${
+        pct === 100 ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 text-emerald-900 dark:text-emerald-100' : 'bg-indigo-50 dark:bg-indigo-950/50 border-indigo-200 text-indigo-900 dark:text-indigo-100'
+      }`;
+      document.getElementById('cloze-score-title').textContent = `Kết quả: Đúng ${okCount}/${inputs.length} ô (${pct}%)`;
+      document.getElementById('cloze-score-sub').textContent = pct === 100 ? "Hoàn hảo từng ký tự!" : "Các đáp án chuẩn cho ô sai đã hiện màu xanh ngay bên cạnh.";
+    }
+
+    // ==================== TAB 4: INTERACTIVE EXAM OUTLINE TRAINER (37 QUESTIONS) ====================
+    function togglePaperTips() {
+      document.getElementById('paper-exam-tips').classList.toggle('hidden');
+    }
+
+    function setExamTypeFilter(type) {
+      examTypeFilter = type;
+      ['all', 'explain', 'trace', 'write'].forEach(t => {
+        const btn = document.getElementById(`etype-${t}`);
+        if (t === type) {
+          btn.className = "etype-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900";
+        } else {
+          btn.className = "etype-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300";
+        }
+      });
+      renderExamQuestions();
+    }
+
+    function setExamStatusFilter(st) {
+      examStatusFilter = st;
+      ['all', 'todo', 'review', 'mastered'].forEach(s => {
+        const btn = document.getElementById(`estatus-${s}`);
+        if (s === st) {
+          btn.className = "estatus-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-100 text-quizlet-indigo dark:bg-indigo-950 dark:text-indigo-300";
+        } else {
+          btn.className = "estatus-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300";
+        }
+      });
+      renderExamQuestions();
+    }
+
+    function toggleMockExam() {
+      if (mockExamIds) {
+        stopMockExam();
+        renderExamQuestions();
+        return;
+      }
+
+      const pool = currentTopic === 'all' ? EXAM_QUESTIONS : EXAM_QUESTIONS.filter(q => q.topic === currentTopic);
+      const explains = pool.filter(q => q.type === 'explain');
+      const traces = pool.filter(q => q.type === 'trace');
+      const writes = pool.filter(q => q.type === 'write');
+
+      const pick = arr => arr.length ? arr[Math.floor(Math.random() * arr.length)] : null;
+      const picked = [pick(explains), pick(traces), pick(writes)].filter(Boolean);
+
+      // Fill up to 3 if current topic has fewer types
+      while (picked.length < Math.min(3, pool.length)) {
+        const cand = pick(pool);
+        if (cand && !picked.some(p => p.id === cand.id)) picked.push(cand);
+      }
+
+      mockExamIds = picked.map(q => q.id);
+      mockSeconds = 0;
+      document.getElementById('mock-timer-box').classList.remove('hidden');
+      document.getElementById('mock-timer-box').classList.add('flex');
+      document.getElementById('btn-mock-exam').innerHTML = '<span>✖ Thoát chế độ thi thử</span>';
+      document.getElementById('btn-mock-exam').className = "px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-white bg-rose-600 hover:bg-rose-700 shadow-sm transition-all flex items-center gap-1.5";
+
+      mockTimerInterval = setInterval(() => {
+        mockSeconds++;
+        const mins = String(Math.floor(mockSeconds / 60)).padStart(2, '0');
+        const secs = String(mockSeconds % 60).padStart(2, '0');
+        document.getElementById('mock-timer-text').textContent = `${mins}:${secs}`;
+      }, 1000);
+
+      renderExamQuestions();
+    }
+
+    function stopMockExam() {
+      mockExamIds = null;
+      if (mockTimerInterval) clearInterval(mockTimerInterval);
+      mockTimerInterval = null;
+      document.getElementById('mock-timer-box').classList.add('hidden');
+      document.getElementById('mock-timer-box').classList.remove('flex');
+      document.getElementById('btn-mock-exam').innerHTML = '<span>🎲 Bốc đề thi thử (3 câu)</span>';
+      document.getElementById('btn-mock-exam').className = "px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-white bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 shadow-sm transition-all flex items-center gap-1.5";
+    }
+
+    function renderExamQuestions() {
+      const meta = TOPICS_META.find(t => t.id === currentTopic) || TOPICS_META[1];
+      document.getElementById('exam-scope-label').textContent = mockExamIds ? `Đề thi thử ngẫu nhiên (${meta.short})` : meta.fullTitle;
+
+      let list = EXAM_QUESTIONS;
+      if (mockExamIds) {
+        list = mockExamIds.map(id => EXAM_QUESTIONS.find(q => q.id === id)).filter(Boolean);
+      } else {
+        if (currentTopic !== 'all') list = list.filter(q => q.topic === currentTopic);
+        if (examTypeFilter !== 'all') list = list.filter(q => q.type === examTypeFilter);
+        if (examStatusFilter !== 'all') {
+          list = list.filter(q => (examStatusMap[q.id] || 'todo') === examStatusFilter);
+        }
+      }
+
+      const container = document.getElementById('exam-questions-container');
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white dark:bg-quizlet-darkCard rounded-3xl p-8 text-center border border-slate-200 dark:border-slate-700">
+            <div class="text-3xl mb-2">📭</div>
+            <p class="font-bold text-slate-700 dark:text-slate-200">Không có câu hỏi nào khớp với bộ lọc hiện tại.</p>
+            <button onclick="setExamTypeFilter('all');setExamStatusFilter('all');" class="mt-3 px-4 py-2 rounded-xl text-xs font-bold bg-quizlet-indigo text-white">Xóa bộ lọc</button>
+          </div>`;
+        return;
+      }
+
+      const typeBadgeMap = {
+        explain: { label: "📖 Explain / Compare", cls: "bg-indigo-50 text-quizlet-indigo dark:bg-indigo-950 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800" },
+        trace: { label: "🔍 Trace Code", cls: "bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-300 border-amber-200 dark:border-amber-800" },
+        write: { label: "💻 Write Code", cls: "bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800" }
+      };
+
+      container.innerHTML = list.map(q => {
+        const status = examStatusMap[q.id] || 'todo';
+        const hLevel = examHintLevel[q.id] || 0;
+        const badge = typeBadgeMap[q.type];
+        const draftVal = examDraftsMap[q.id] || '';
+        const traceVal = examTraceInputs[q.id] || '';
+
+        const borderClass = status === 'mastered'
+          ? 'border-emerald-300 dark:border-emerald-700/80'
+          : (status === 'review' ? 'border-amber-300 dark:border-amber-700/80' : 'border-slate-200/80 dark:border-slate-700/70');
+
+        return `
+          <article id="card-${q.id}" class="animate-card bg-white dark:bg-quizlet-darkCard rounded-3xl p-5 sm:p-7 shadow-sm border ${borderClass} space-y-4">
+            <!-- Question Header -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-xl text-xs font-extrabold bg-slate-900 text-white dark:bg-white dark:text-slate-900">${q.codeNum}</span>
+                <span class="px-2.5 py-1 rounded-xl text-xs font-bold border ${badge.cls}">${badge.label}</span>
+              </div>
+
+              <!-- Self-rating Status Pills -->
+              <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-xs font-bold">
+                <button onclick="setExamStatus('${q.id}', 'todo')" class="px-2 py-1 rounded-lg transition-all ${status==='todo' ? 'bg-white dark:bg-slate-700 shadow-sm text-slate-800 dark:text-white' : 'text-slate-400'}">⚪ Chưa làm</button>
+                <button onclick="setExamStatus('${q.id}', 'review')" class="px-2 py-1 rounded-lg transition-all ${status==='review' ? 'bg-amber-500 text-white shadow-sm' : 'text-slate-500 dark:text-slate-400'}">⚠️ Cần ôn</button>
+                <button onclick="setExamStatus('${q.id}', 'mastered')" class="px-2 py-1 rounded-lg transition-all ${status==='mastered' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-500 dark:text-slate-400'}">✅ Đã vững</button>
+              </div>
+            </div>
+
+            <!-- Question Prompt -->
+            <h3 class="text-base sm:text-[17px] font-bold text-slate-900 dark:text-white leading-relaxed">${escapeHtml(q.title)}</h3>
+
+            ${q.code ? `<pre class="bg-[#141729] text-slate-100 p-4 rounded-2xl font-mono text-xs sm:text-sm overflow-x-auto border border-slate-700/80 leading-relaxed"><code>${escapeHtml(q.code)}</code></pre>` : ''}
+
+            <!-- Interactive Workspace -->
+            ${q.type === 'trace' ? `
+              <div class="space-y-2">
+                <label class="block text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">
+                  🎯 Nhập Output dự đoán của bạn (chú ý chính xác kiểu dữ liệu: 5.0 vs 5, '5' vs 5, [] vs ()):
+                </label>
+                <textarea id="trace-in-${q.id}" rows="2" placeholder="Gõ chính xác kết quả in ra màn hình..."
+                  oninput="saveExamDraft('${q.id}', 'trace', this.value)"
+                  class="w-full font-mono text-xs sm:text-sm p-3.5 rounded-2xl bg-slate-50 dark:bg-quizlet-darkInput border border-slate-300 dark:border-slate-600 focus:border-quizlet-indigo outline-none">${escapeHtml(traceVal)}</textarea>
+              </div>
+            ` : ''}
+
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  ✍️ ${q.type === 'trace' ? 'Nháp giải thích từng bước (tùy chọn):' : (q.type === 'write' ? 'Viết thuật toán & code giải (hỗ trợ phím Tab thụt lề):' : 'Viết câu trả lời của bạn (hỗ trợ phím Tab):')}
+                </label>
+                <span class="text-[11px] text-slate-400 hidden sm:inline">Nhấn Tab để thụt 4 dấu cách</span>
+              </div>
+              <textarea id="draft-in-${q.id}" rows="${q.type === 'write' ? 6 : 4}"
+                placeholder="${q.type === 'write' ? '# Idea: ...\ndef solve(...):\n    ...' : 'Trình bày các ý chính hoặc kẻ bảng so sánh...'}"
+                onkeydown="handleCodeTextareaTab(event)"
+                oninput="saveExamDraft('${q.id}', 'draft', this.value)"
+                class="w-full font-mono text-xs sm:text-sm p-3.5 rounded-2xl bg-slate-50 dark:bg-quizlet-darkInput border border-slate-300 dark:border-slate-600 focus:border-quizlet-indigo outline-none leading-relaxed">${escapeHtml(draftVal)}</textarea>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center justify-between gap-2.5 pt-1">
+              <button onclick="advanceExamHint('${q.id}')"
+                class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-200 border border-amber-200 dark:border-amber-800/70 hover:bg-amber-100 transition-colors">
+                💡 ${hLevel === 0 ? 'Gợi ý Bước 1 (Hướng tư duy)' : (hLevel === 1 ? 'Gợi ý Bước 2 (Khung sườn)' : (hLevel === 2 ? 'Mở Đáp Án Đầy Đủ' : 'Ẩn Gợi ý & Đáp án'))}
+              </button>
+
+              <button onclick="gradeExamQuestion('${q.id}')"
+                class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-white bg-quizlet-indigo hover:bg-quizlet-indigoHover shadow-sm transition-all">
+                ✅ Kiểm tra & Chấm điểm
+              </button>
+            </div>
+
+            <!-- Step-by-Step Hint Box -->
+            <div id="hint-box-${q.id}" class="${hLevel > 0 ? '' : 'hidden'} p-4 rounded-2xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-xs sm:text-sm space-y-2">
+              ${hLevel >= 1 ? `<div class="text-amber-900 dark:text-amber-200"><strong>🧭 ${escapeHtml(q.hints[0])}</strong></div>` : ''}
+              ${hLevel >= 2 ? `<div class="text-amber-900 dark:text-amber-200 pt-1 border-t border-amber-200/60 dark:border-amber-800/50"><strong>🧱 ${escapeHtml(q.hints[1])}</strong></div>` : ''}
+            </div>
+
+            <!-- Grading Result / Rubric Checklist / Full Solution -->
+            <div id="grade-box-${q.id}" class="${hLevel >= 3 ? '' : 'hidden'} space-y-4 pt-3 border-t border-slate-100 dark:border-slate-700/70">
+              <div id="auto-feedback-${q.id}"></div>
+
+              ${q.traceSteps ? `
+                <div class="rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+                  <div class="bg-slate-100 dark:bg-slate-800 px-3.5 py-2 text-xs font-extrabold uppercase tracking-wider">📊 Bảng theo dõi biến từng bước (Trace Table)</div>
+                  <div class="divide-y divide-slate-200 dark:divide-slate-700 text-xs">
+                    ${q.traceSteps.map(s => `
+                      <div class="p-2.5 sm:px-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1 bg-white dark:bg-slate-900/50">
+                        <code class="font-mono font-bold text-indigo-600 dark:text-indigo-300">${escapeHtml(s.step)}</code>
+                        <code class="font-mono font-bold text-emerald-600 dark:text-emerald-400">${escapeHtml(s.val)}</code>
+                        <span class="text-slate-500 dark:text-slate-400">${escapeHtml(s.note)}</span>
+                      </div>`).join('')}
+                  </div>
+                </div>
+              ` : ''}
+
+              ${q.rubric ? `
+                <div class="p-4 rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200/80 dark:border-indigo-800/60 space-y-2">
+                  <div class="text-xs font-extrabold uppercase tracking-wider text-quizlet-indigo dark:text-indigo-300">☑️ Rubric tiêu chí chấm điểm thi giấy (Tự tick kiểm tra bài làm của bạn):</div>
+                  ${q.rubric.map((rItem, rIdx) => `
+                    <label class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200 cursor-pointer">
+                      <input type="checkbox" class="mt-1 rounded text-quizlet-indigo focus:ring-0" />
+                      <span>${escapeHtml(rItem)}</span>
+                    </label>`).join('')}
+                </div>
+              ` : ''}
+
+              <div class="p-4 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 text-xs sm:text-sm space-y-2">
+                <div class="font-extrabold text-emerald-800 dark:text-emerald-300">📌 Đáp án & Lời giải mẫu chuẩn đề cương:</div>
+                <div class="text-slate-800 dark:text-slate-100 leading-relaxed">${q.solutionHtml}</div>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    function handleCodeTextareaTab(e) {
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        const ta = e.target;
+        const start = ta.selectionStart;
+        const end = ta.selectionEnd;
+        ta.value = ta.value.substring(0, start) + "    " + ta.value.substring(end);
+        ta.selectionStart = ta.selectionEnd = start + 4;
+      }
+    }
+
+    function saveExamDraft(qId, kind, val) {
+      if (kind === 'trace') examTraceInputs[qId] = val;
+      else examDraftsMap[qId] = val;
+      saveProgress();
+    }
+
+    function setExamStatus(qId, status) {
+      examStatusMap[qId] = status;
+      saveProgress();
+      updateGlobalExamPill();
+      renderExamQuestions();
+    }
+
+    function advanceExamHint(qId) {
+      const cur = examHintLevel[qId] || 0;
+      examHintLevel[qId] = cur >= 3 ? 0 : cur + 1;
+      renderExamQuestions();
+    }
+
+    function gradeExamQuestion(qId) {
+      const q = EXAM_QUESTIONS.find(item => item.id === qId);
+      examHintLevel[qId] = 3; // Reveal solution & rubric
+      renderExamQuestions();
+
+      const fbEl = document.getElementById(`auto-feedback-${qId}`);
+      if (!fbEl) return;
+
+      if (q.type === 'trace') {
+        const userOut = (examTraceInputs[qId] || '').trim().replace(/\s+/g, ' ');
+        const targetNorm = q.expectedOutput.trim().replace(/\s+/g, ' ');
+        const alts = (q.altOutputs || []).map(a => a.trim().replace(/\s+/g, ' '));
+        const isMatch = userOut.length > 0 && (userOut === targetNorm || alts.includes(userOut));
+
+        if (isMatch) {
+          updateStreak(true);
+          examStatusMap[qId] = 'mastered';
+          saveProgress();
+          updateGlobalExamPill();
+          fbEl.innerHTML = `
+            <div class="p-3.5 rounded-2xl bg-emerald-100/80 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-700 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm font-bold">
+              🎉 Output chính xác 100%! Đã tự động đánh dấu câu này là <u>✅ Đã vững</u>.
+            </div>`;
+        } else {
+          updateStreak(false);
+          fbEl.innerHTML = `
+            <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-200 text-xs sm:text-sm space-y-1">
+              <div class="font-bold">⚠️ Output chưa khớp chính xác (kiểm tra kỹ khoảng trắng, dấu ngoặc, kiểu float <code>.0</code> hoặc dấu nháy chuỗi):</div>
+              <div>• <strong>Bạn nhập:</strong> <code class="font-mono">${userOut ? escapeHtml(userOut) : '(chưa nhập)'}</code></div>
+              <div>• <strong>Output chuẩn:</strong> <code class="font-mono text-emerald-700 dark:text-emerald-300 font-bold">${escapeHtml(targetNorm)}</code></div>
+            </div>`;
+        }
+      } else {
+        // Auto-scan required keywords in user's draft
+        const draft = (examDraftsMap[qId] || '').toLowerCase();
+        const kws = q.requiredKeywords || [];
+        const matched = kws.filter(k => draft.includes(k.toLowerCase()));
+        const missing = kws.filter(k => !draft.includes(k.toLowerCase()));
+
+        if (draft.trim().length === 0) {
+          fbEl.innerHTML = `
+            <div class="p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200 text-xs">
+              💡 Bạn chưa gõ nháp bài làm. Hãy xem khung <strong>Rubric tiêu chí chấm điểm</strong> và <strong>Đáp án mẫu</strong> bên dưới để tự kiểm tra kiến thức nhé!
+            </div>`;
+        } else {
+          fbEl.innerHTML = `
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs space-y-1.5">
+              <div class="font-bold text-slate-800 dark:text-slate-100">🤖 Quét từ khóa & cú pháp cốt lõi trong bài nháp của bạn (${matched.length}/${kws.length}):</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${matched.map(k => `<span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 font-mono font-bold">✓ ${escapeHtml(k)}</span>`).join('')}
+                ${missing.map(k => `<span class="px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 font-mono">✗ Thiếu: ${escapeHtml(k)}</span>`).join('')}
+              </div>
+            </div>`;
+        }
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // ==================== INITIALIZE ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      loadProgress();
+      document.getElementById('streak-count').textContent = streak;
+      updateGlobalExamPill();
+      switchTopic('t2');
+      switchMode('exam'); // Open the upgraded Exam / Outline Practice tab right away
+    });
+  </script>
+</body>
+</html>
